@@ -1,0 +1,137 @@
+externalid|外部租户与员工租户|entra/external-id/tenant-configurations
+directb2b|B2B 直连和 Teams 共享频道|entra/external-id/b2b-direct-connect-overview
+crosssync|跨租户同步|entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview
+mto|多租户组织的边界|entra/identity/multi-tenant-organizations/multi-tenant-organization-overview
+sku|订阅的 SKU 与服务计划|graph/api/resources/subscribedsku?view=graph-rest-1.0
+orgcontact|组织联系人对象|graph/api/resources/orgcontact?view=graph-rest-1.0
+groupobj|组属性与成员类型|graph/api/resources/group?view=graph-rest-1.0
+restrictedau|受限制管理单元|entra/identity/role-based-access-control/admin-units-restricted-management
+pimgrp|用于组成员和所有者的 PIM|entra/id-governance/privileged-identity-management/concept-pim-for-groups
+pimassign|符合条件与活动角色分配|entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user
+rolelic|目录角色作用域|entra/identity/role-based-access-control/assign-roles-different-scopes
+tap|临时访问密码|entra/identity/authentication/howto-authentication-temporary-access-pass
+passkey|通行密钥与 FIDO2|entra/identity/authentication/how-to-enable-passkey-fido2
+strength|条件访问身份验证强度|entra/identity/authentication/concept-authentication-strengths
+caloc|条件访问与网络位置|entra/identity/conditional-access/concept-assignment-network
+caeval|仅报告模式|entra/identity/conditional-access/concept-conditional-access-report-only
+cae|持续访问评估|entra/identity/conditional-access/concept-continuous-access-evaluation
+risktypes|用户风险与登录风险|entra/id-protection/concept-identity-protection-risks
+sspr|自助密码重置|entra/identity/authentication/concept-sspr-howitworks
+entwork|工作负载标识|entra/workload-id/workload-identities-overview
+agentid|Microsoft Entra 智能体标识概览|entra/agent-id/agent-identities
+manifest|应用清单与配置属性|entra/identity-platform/reference-app-manifest
+clients|公共与机密客户端|entra/identity-platform/msal-client-applications
+appowners|企业应用所有者|entra/identity/enterprise-apps/assign-app-owners
+publisherv|发布者验证|entra/identity-platform/publisher-verification-overview
+optional|令牌可选声明|entra/identity-platform/optional-claims
+gallery|从应用库添加企业应用|entra/identity/enterprise-apps/add-application-portal
+consentflow|管理员同意工作流|entra/identity/enterprise-apps/configure-admin-consent-workflow
+saml|基于 SAML 的单点登录|entra/identity/enterprise-apps/add-application-portal-setup-sso
+mapping|自动预配中的属性映射|entra/identity/app-provisioning/customize-application-attributes
+graphdelta|增量查询与同步状态|graph/delta-query-overview
+notify|Microsoft Graph 变更通知|graph/change-notifications-overview
+graphbatch|Microsoft Graph JSON 批处理|graph/json-batching
+gpaging|Microsoft Graph 分页|graph/paging
+throttle|Microsoft Graph 限流响应|graph/throttling
+graphsearch|Microsoft 搜索 API|graph/search-concept-overview
+graphconn|Copilot 连接器和外部数据|graph/connecting-external-content-connectors-overview
+gfile|列出驱动器项目版本|graph/api/driveitem-list-versions?view=graph-rest-1.0
+gupload|文件上传会话|graph/api/driveitem-createuploadsession?view=graph-rest-1.0
+glist|列表项与字段值|graph/api/resources/listitem?view=graph-rest-1.0
+gcolumn|列表列定义|graph/api/resources/columndefinition?view=graph-rest-1.0
+gtype|SharePoint 内容类型|graph/api/resources/contenttype?view=graph-rest-1.0
+gpage|SharePoint 站点页面|graph/api/resources/sitepage?view=graph-rest-1.0
+gshortcut|远程项目与源驱动器|graph/api/resources/remoteitem?view=graph-rest-1.0
+gpackage|驱动器包对象|graph/api/resources/package?view=graph-rest-1.0
+gshare|访问共享项目|graph/api/shares-get?view=graph-rest-1.0
+spblock|站点和 OneDrive 禁止下载策略|sharepoint/block-download-from-sites
+sprestrict|站点限制访问控制|sharepoint/restricted-access-control
+odrestrict|OneDrive 限制访问控制|sharepoint/onedrive-site-access-restriction
+unsync|非托管设备访问控制|sharepoint/control-access-from-unmanaged-devices
+spload|站点配额与存储限制|sharepoint/manage-site-collection-storage-limits
+spemb|SharePoint Embedded 容器|sharepoint/dev/embedded/overview
+rsc|Teams 资源特定同意|microsoftteams/platform/graph-api/rsc/resource-specific-consent
+teamsapps|为用户管理 Teams 应用可用性|microsoftteams/app-centric-management
+teamext|Teams 外部访问与来宾访问|microsoftteams/communicate-with-users-from-other-organizations
+teampolicy|Teams 会议策略|microsoftteams/meeting-policies-overview
+teamsroles|会议中的组织者和演示者|https://support.microsoft.com/en-us/teams/meetings/roles-in-microsoft-teams-meetings
+meetingrec|会议录制与听录策略|microsoftteams/meeting-recording
+gchat|聊天资源和成员|graph/api/resources/chat?view=graph-rest-1.0
+gmsg|Teams 聊天与频道消息|graph/api/resources/chatmessage?view=graph-rest-1.0
+gteamtab|频道内的选项卡|graph/api/resources/teamstab?view=graph-rest-1.0
+gsubmission|教育作业提交资源|graph/api/resources/educationsubmission?view=graph-rest-1.0
+goutcome|分数与反馈资源|graph/api/resources/educationoutcome?view=graph-rest-1.0
+gschool|教育机构对象|graph/api/resources/educationschool?view=graph-rest-1.0
+azassign|Azure 角色分配构成|azure/role-based-access-control/role-assignments
+aznet|Azure 网络服务概览|azure/networking/fundamentals/networking-overview
+azfiles|Azure 文件共享|azure/storage/files/storage-files-introduction
+azsas|共享访问签名类型和授权范围|azure/storage/common/storage-sas-overview
+aztable|Azure 表存储|azure/storage/tables/table-storage-overview
+azqueue|Azure 队列存储|azure/storage/queues/storage-queues-introduction
+azkeys|密钥保管库中的密钥、机密和证书|azure/key-vault/general/about-keys-secrets-certificates
+azdns|Azure DNS 概览|azure/dns/dns-overview
+aznsg|网络安全组与流量规则|azure/virtual-network/network-security-groups-overview
+azpeering|虚拟网络对等互连|azure/virtual-network/virtual-network-peering-overview
+azacr|Azure 容器注册表|azure/container-registry/container-registry-intro
+azcontainer|Azure 容器应用|azure/container-apps/overview
+azdisks|Azure 托管磁盘|azure/virtual-machines/managed-disks-overview
+azvmss|虚拟机规模集|azure/virtual-machine-scale-sets/overview
+azlog|Log Analytics 工作区|azure/azure-monitor/logs/log-analytics-workspace-overview
+azapm|Application Insights|azure/azure-monitor/app/app-insights-overview
+azactivity|Azure 活动日志|azure/azure-monitor/essentials/activity-log
+azalerts|Azure Monitor 警报|azure/azure-monitor/alerts/alerts-overview
+azbackup|Azure 备份概览|azure/backup/backup-overview
+azbicep|Bicep 部署声明|azure/azure-resource-manager/bicep/overview
+azbus|Azure 服务总线|azure/service-bus-messaging/service-bus-messaging-overview
+azevent|Event Grid 与事件订阅|azure/event-grid/overview
+azapim|API 管理组件|azure/api-management/api-management-key-concepts
+azlogic|逻辑应用与连接器|azure/logic-apps/logic-apps-overview
+azpg|Azure Database for PostgreSQL|azure/postgresql/flexible-server/overview
+devproject|Azure DevOps 项目概述|azure/devops/organizations/projects/about-projects?view=azure-devops
+azrepos|Azure Repos 代码库权限|azure/devops/repos/git/set-git-repository-permissions?view=azure-devops
+azpipes|Azure Pipelines 资源与权限|azure/devops/pipelines/security/resources?view=azure-devops
+gmessage|Outlook 邮件对象|graph/api/resources/message?view=graph-rest-1.0
+gfolder|邮件文件夹|graph/api/resources/mailfolder?view=graph-rest-1.0
+gevent|日历事件对象|graph/api/resources/event?view=graph-rest-1.0
+rooms|会议室与设备资源邮箱|exchange/recipients-in-exchange-online/manage-resource-mailboxes
+gplan|Planner 计划资源|graph/api/resources/plannerplan?view=graph-rest-1.0
+gtask|Planner 任务|graph/api/resources/plannertask?view=graph-rest-1.0
+gtodo|Microsoft To Do 任务清单|graph/api/resources/todotasklist?view=graph-rest-1.0
+gnotebook|OneNote 笔记本|graph/api/resources/notebook?view=graph-rest-1.0
+forms|Microsoft Forms 组织设置|microsoft-forms/administrator-settings-microsoft-forms
+bookings|Microsoft Bookings 对象与 API|graph/api/resources/booking-api-overview?view=graph-rest-1.0
+onelake|OneLake 与逻辑数据湖|fabric/onelake/onelake-overview
+pbimodel|Power BI 语义模型权限|power-bi/connect-data/service-datasets-permissions
+intunerbac|Intune 基于角色的访问控制|intune/intune-service/fundamentals/role-based-access-control
+intunescope|Intune 范围标记|intune/intune-service/fundamentals/scope-tags
+intuneapps|应用保护策略|intune/intune-service/apps/app-protection-policy
+intuneconfig|配置设备设置|intune/intune-service/configuration/device-profile-create
+defendpoint|Microsoft Defender for Endpoint|defender-endpoint/microsoft-defender-endpoint
+defcloud|Microsoft Defender for Cloud|azure/defender-for-cloud/defender-for-cloud-introduction
+defmail|Microsoft Defender for Office 365|defender-office-365/mdo-about
+pvaudit|Microsoft Purview 审核|purview/audit-solutions-overview
+pvirm|内部风险管理|purview/insider-risk-management
+pvencrypt|敏感度标签的加密设置|purview/encryption-sensitivity-labels
+agentblue|智能体标识蓝图|entra/agent-id/identity-platform/agent-blueprint
+sptrash|SharePoint 和 OneDrive 删除流程|sharepoint/sharepoint-data-deletion
+versionhist|版本历史与保留|sharepoint/faqs-for-versions
+odshare|单个 OneDrive 的外部共享设置|onedrive/user-external-sharing-settings
+workloadca|面向工作负载标识的条件访问|entra/identity/conditional-access/workload-identity
+graphversion|Graph API 版本与支持|graph/versioning-and-support
+custsec|自定义安全属性|entra/fundamentals/custom-security-attributes-overview
+spsens|SharePoint 和 Teams 容器敏感度标签|purview/sensitivity-labels-teams-groups-sites
+gsearch|外部项目与访问控制列表|graph/api/resources/externalconnectors-externalitem?view=graph-rest-1.0
+directoryperm|Microsoft Graph 目录扩展属性|graph/extensibility-overview
+azdomain|Azure 私有 DNS 区域|azure/dns/private-dns-overview
+teamsadmin|Teams 服务管理员角色|microsoftteams/using-admin-roles
+excelbook|Graph 中的 Excel 工作簿|graph/excel-concept-overview
+powerpages|Power Pages 表权限配置|power-pages/security/assign-table-permissions
+powerweb|Power Pages Web 角色|power-pages/security/create-web-roles
+studio|Copilot Studio 的最终用户身份验证|microsoft-copilot-studio/configure-enduser-authentication
+studioauth|Copilot Studio 的连接与凭据|microsoft-copilot-studio/authoring-connections
+domainservices|Microsoft Entra 域服务|entra/identity/domain-services/overview
+cloudsync|Microsoft Entra 云同步|entra/identity/hybrid/cloud-sync/what-is-cloud-sync
+secdefault|安全默认值|entra/fundamentals/security-defaults
+filecollect|请求文件的接收人能力|https://support.microsoft.com/en-us/onedrive/create-a-file-request
+odsync|OneDrive 同步流程|onedrive/sync-process
+caldeleg|共享与委派日历|graph/outlook-share-or-delegate-calendar

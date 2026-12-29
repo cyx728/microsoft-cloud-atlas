@@ -1,0 +1,220 @@
+#identity
+tenant|externalid|外部租户|Microsoft Entra External ID · CIAM|面向消费者和业务客户的应用可在独立的外部租户中管理登录体验。员工租户也可以与外部伙伴协作。|先判断用户对象和应用属于哪个目录，再看该目录支持的功能与授权。为客户提供账号不会让客户成为内部员工。|面向社会的报名网站使用外部租户，教职工办公应用仍在员工租户。|externalid external|guest tenantapp cross|globe
+cross|collab|B2B 协作|B2B collaboration|资源组织为外部协作者保留一个本地用户对象，对方通常使用自己的身份验证。|邀请、兑换邀请、加入组和获得文件权限分别核对。外部身份可以被标记为 Guest 或 Member。|合作教师已接受邀请，项目组仍需把他添加到相应团队。|b2b external|guest user team|users
+cross|b2bdirect|B2B 直连|B2B direct connect|合作组织之间可通过双向配置，让外部成员直接参与 Teams 共享频道。|双方的入站和出站策略必须兼容，还要满足具体频道的成员要求。通常无需在对方目录中创建来宾账号。|校际研讨共享频道向另一所学校开放，不会同时开放整个团队。|directb2b shared|sharedchannel collab|network
+cross|crosssync|跨租户同步|Cross-tenant synchronization|按配置将源目录中的用户预配到目标目录，并跟踪更新和移除。|同步范围决定哪些身份被建立。目标应用、组和文件的授权仍由目标环境决定。|两个分支机构同步员工通讯信息，财务站点继续单独授权。|crosssync|collab scim mto|sync
+tenant|mto|多租户组织|Multitenant organization · MTO|同一机构可以把多个租户组织起来，改善人员查找和跨租户协作体验。|各租户保留独立管理员、应用实例与资源边界。建立关系并不会合并目录。|集团总部和地区办公室统一查找联系人，同时保留各自的订阅。|mto crosssync|cross crosssync org|building
+license|licensesku|订阅产品|subscribedSku · skuId|组织获得的产品 SKU 包含服务计划、预付数量与已用数量等信息。|查询产品清单、给用户分配产品、使用服务涉及不同权限。剩余额度不能说明某人已经获准使用。|组织有 Teams 对应产品时，还要检查用户分配与服务计划状态。|sku licenses|plan grouplicense|ticket
+license|plan|服务计划|servicePlanInfo · servicePlanId|同一个许可证产品中可以包含邮件、存储或协作等多个服务计划。|管理员可以在分配时启用或禁用部分服务。服务可用性与某个站点的读取权限分开判断。|学生拥有一项套件许可，但其中的邮箱服务尚未启用。|sku licenses|licensesku mail site|list
+license|grouplicense|组许可分配|Group-based licensing|管理员将许可授给支持的组，服务按成员关系为用户分配产品。|核对直接成员、分配错误和同时存在的个人许可。嵌套组不会自动传递这类许可。|学生同时从两个来源取得同一产品，退出其中一个组后仍可能有许可。|licenses|securitygroup nested plan|users
+org|contact|组织联系人|orgContact|目录中的通讯录条目可保存外部人员的地址、电话和组织信息。|通讯录里出现一个名字不等于创建了可登录的用户对象，也不代表该人被邀请访问协作资源。|给外部讲师发邮件可以选择联系人，共享内部站点则要另查外部身份。|orgcontact me|user guest mail|mail
+user|upn|用户主体名称|userPrincipalName · UPN|目录为用户保存登录名称。它可能与主电子邮件地址相同，也可能不同。|UPN 可变更。长期关联记录宜同时保留租户上下文和用户对象标识，避免把地址当成授权依据。|学生更换登录域名后，原用户对象上的组成员关系可以继续存在。|me claims|domain orgchart objectid|user
+user|member|成员与来宾类型|userType · Member / Guest|用户类型描述账号与资源组织的关系，配合外部协作设置影响默认目录访问。|Member 和 Guest 都可以有具体的资源分配。仅凭类型无法判断登录来源或是否拥有项目权限。|外部成员可以被设为 Member，但不能据此认定他有 Azure 角色。|me external default|guest collab directoryrole|users
+securitygroup|nested|嵌套组|Direct vs. transitive membership|某些组允许把另一个组作为成员，查询直接成员与传递成员会得到不同结果。|每个服务自行决定是否展开嵌套关系。企业应用的组分配和基于组的许可应检查直接成员。|目录查到用户属于父组的传递成员，登录要求分配的应用时仍可能被拒绝。|transitive assignuser licenses|assignuser grouplicense|tree
+mgroup|groupowner|组所有者|Group owner|所有者通常负责组的设置和成员维护，具体动作取决于组类型和管理策略。|所有者关系和成员关系各自有记录。对角色可分配组等敏感对象还存在额外限制。|社团交接时分别核实新负责人的所有者关系与实际团队成员资格。|groups groupobj rolegrp|owner rolegrp team|badge
+device|registereddev|已注册设备|Microsoft Entra registered|个人设备可注册工作或学校账号，同时保留原有设备登录方式。|注册产生设备标识。是否纳入管理、是否合规及能否打开受保护文件需要分别检查。|个人电脑已添加学校账号，仍可能无法访问要求合规设备的文件。|device compliance|joineddev intune ca|monitor
+device|joineddev|已加入设备|Microsoft Entra joined|设备直接加入 Microsoft Entra ID，用户可使用组织身份登录受支持的设备。|加入状态不自动赋予本地管理员、应用管理员或组织数据读取权限。|机房电脑加入云目录后，学生能否运行实验软件还取决于设备策略。|device|registereddev hybriddev compliance|monitor
+device|hybriddev|混合加入设备|Microsoft Entra hybrid joined|本地 AD 域设备也在 Microsoft Entra ID 中保有对应设备标识。|条件访问可要求混合加入状态。该状态与 Intune 判断的合规状态是不同信号。|办公室电脑满足域加入要求，访问特定应用时还需验证设备健康。|device hybrid ca|joineddev hybrid compliance|network
+hybrid|domainservices|托管域服务|Microsoft Entra Domain Services|提供域加入、组策略及传统目录协议等受管域能力，服务于依赖传统域的应用。|受管域中的管理委派、Microsoft Entra 目录角色和 Azure 资源授权分别配置。|旧版实验系统仍需要域协议，现代网页应用则继续采用基于令牌的登录。|domainservices hybrid|domain joineddev|building
+hybrid|cloudsync|云同步|Microsoft Entra Cloud Sync|通过轻量代理和云端预配服务将选定的本地目录对象与 Microsoft Entra ID 同步。|同步范围、属性来源和下游应用分配相互独立。本地对象存在不能证明已进入云端同步范围。|新教师账号尚未出现在云目录中，先核对源目录范围与预配情况。|cloudsync hybrid|crosssync scim device|sync
+org|secattr|自定义安全属性|Custom security attributes|在目录中定义与分配受控的业务属性，可用于受支持资源的分类和基于属性的授权条件。|属性定义、属性赋值和依赖属性的资源访问由不同权限控制。普通目录属性读取能力不保证能看到这些值。|项目为人员赋予受控的部门属性，用于支持该属性的存储访问条件。|custsec azcondition|condition user sp|badge
+#govern
+directoryrole|dirscope|目录角色范围|Entra role assignment scope|一次目录角色分配把主体、角色定义和作用域关联起来。可用范围取决于具体角色与目标类型。|在单个应用、管理单元或租户范围获得的能力不同。Azure 订阅和资源组由另一套 RBAC 管理。|只负责一个应用注册时，先核对角色分配是否落在该应用对象上。|rolelic rbac compare|au azrbac|tree
+directoryrole|customrole|自定义目录角色|Custom Microsoft Entra role|将受支持的目录管理操作组合成角色定义，便于按职责划分资源管理。|定义角色和把角色分配给某个主体是两步。只包含所需操作，并核对许可与适用作用域。|应用值班同事可以更新指定注册的允许设置，无法由此管理全部用户。|rbac rolelic|dirscope appadmin roledef|badge
+directoryrole|appadmin|应用程序管理员|Application Administrator|管理应用注册、企业应用以及应用程序代理等配置。|能管理应用凭据属于敏感能力。此角色的全组织同意权限有例外，例如 Microsoft Graph 的应用权限。|配置一个 SAML 应用时，管理员还需分别验证用户分配和业务数据权限。|roles adminconsent|registration sp cloudappadmin proxy|blocks
+directoryrole|cloudappadmin|云应用管理员|Cloud Application Administrator|负责应用注册和企业应用的日常管理，职责与应用程序管理员相近。|通常不负责应用程序代理。管理员同意仍受权限种类、目标 API 和组织政策约束。|为业务应用配置单点登录，涉及代理基础配置的事项转给相应角色。|roles adminconsent|appadmin proxy sso|window
+directoryrole|pra|特权角色管理员|Privileged Role Administrator|管理 Microsoft Entra 角色分配和特权标识管理。|此角色可影响其他高权限角色的分配，应严格限定激活条件、人员和时长，并保留审核记录。|为临时值班人员设置有限期的角色资格，结束后检查实际激活历史。|roles pim|pim eligible dirscope|badge
+directoryrole|useradmin|用户管理员|User Administrator|管理用户和组的常用操作，包括支持范围内的账户属性与密码重置。|对管理员账号的操作受目标角色限制，权限也可能被限定在管理单元内。|年级管理员管理本年级账号，不应由此推断其能重置所有管理员的密码。|roles au|user au authadmin|user
+directoryrole|authadmin|身份验证管理员|Authentication Administrator|为受支持的用户管理身份验证方法，处理注册与恢复问题。|能管理哪些人的方法取决于目标账号角色。特权身份验证管理员具有更广范围，需分别授权。|用户换手机后，由有权管理该用户的人员协助重新注册验证方式。|roles auth|mfa authmethod tap|key
+directoryrole|dirreader|全局读取者|Global Reader|提供广泛管理信息的只读视图，适用于配置核查和审阅。|服务覆盖存在例外，查看管理信息不等于读取任意个人文件、邮件或密钥值。|审核人可以查看不少目录设置，仍需单独申请项目站点内容读取权。|roles compare|globaladmin reader|eye
+directoryrole|caadmin|条件访问管理员|Conditional Access Administrator|负责条件访问策略的创建、修改和管理。|策略可能影响大量登录，管理此类策略不等于拥有对应业务系统内的角色。|负责验证策略的人可以配置设备要求，仍不能直接审批业务订单。|roles ca|ca caaudit|shield
+au|lockedau|受限制管理单元|Restricted management administrative unit|对敏感用户、组或设备设置更严格的目录对象管理边界。|对受保护属性的部分操作需要在该单元显式分配支持的角色。其他服务中的权限和部分关系仍要独立检查。|把高敏感账号放在专用管理单元后，复查哪些帮助台操作依然可用。|restrictedau au|useradmin dirscope|lock
+pim|eligible|符合条件的分配|Eligible assignment|有资格的人员满足激活要求后，才在相应时间内使用角色。|区分资格有效期与激活有效期。审批、理由和身份验证等要求取决于对应角色策略。|管理员具备一学期的角色资格，每次处理事项只激活一小时。|pimassign pim|activeassignment pra|clock
+pim|activeassignment|活动角色分配|Active assignment|通过直接活动分配或成功激活获得当前生效的管理角色。|即使是活动分配，也只在分配范围和有效期内生效。客户端还可能需要刷新会话。|角色已经到期时，历史激活成功记录不能证明当前仍有写入权。|pimassign pim|eligible dirscope|badge
+pim|pimgrp|组的 PIM|PIM for Groups|可对受支持组的成员或所有者关系实施按需激活。|成员资格与所有者资格分别管理。下游应用或缓存令牌可能需要时间更新。|运维人员按需成为授权组成员，值班结束后检查成员资格是否已过期。|pimgrp rolegrp|groupowner rolegrp review|users
+lifecycle|workflow|生命周期任务|Joiner · Mover · Leaver|在入职、调动、离职等事件中安排由工作流执行的任务。|核对触发属性、用户作用域、任务状态与例外。目录任务完成不等于每个外部服务都已回收权限。|学生毕业时移除活动组成员关系，同时核查第三方应用账户与 OneDrive 文件交接。|life|scim offboard audit|sync
+ca|strength|身份验证强度|Authentication strength|策略可以要求资源访问使用符合指定组合的身份验证方法。|一次成功的多重验证不一定满足更严格的强度要求，仍需看被接受的方法组合。|一般站点可用普通多重验证，管理门户另要求防钓鱼的身份验证方式。|strength ca|mfa passkey|shield
+mfa|passkey|通行密钥|Passkey · FIDO2|受支持的密钥或设备可以用公钥凭据完成登录，减少用户对密码的依赖。|组织的身份验证方法策略决定可注册的类型，资源的条件访问策略再判断是否满足要求。|同一账号可以登记受支持的安全密钥，在管理员门户按对应强度登录。|passkey strength|authmethod strength|key
+mfa|tap|临时访问密码|Temporary Access Pass · TAP|在有限时段内帮助合格用户完成首次登录或登记新验证方法，可按策略设置一次或多次使用。|签发者必须具备合适角色，目标用户需在方法策略范围内。该凭据本身不授予业务数据权限。|新员工完成身份核验后，通过组织批准的登记流程配置通行密钥。|tap auth|authadmin passkey|clock
+mfa|sspr|自助密码重置|Self-service password reset · SSPR|用户在满足注册和验证要求后，可自行恢复或重置密码。|可用范围、所需方法和混合环境中的密码写回由组织配置决定。重置密码并不会改变资源角色。|学生忘记密码时，通过已注册的恢复方法完成组织规定的核验。|sspr auth|user hybrid authmethod|key
+ca|location|命名位置|Named location · Network|条件访问可按网络位置判断请求是否落在指定地址或地理区域等范围中。|位置是策略条件之一。受信任位置不自动授予应用角色，也不能替代设备状态。|校内与校外网络可能触发不同的验证要求，文件读取仍需站点授权。|caloc ca|compliance signin|globe
+ca|caaudit|仅报告模式|Report-only|显示策略在匹配登录中可能产生的结果，帮助评估上线影响。|报告结果不等同于该策略已执行阻止。要结合同时生效的其他策略和登录日志。|新策略显示某次登录本会被阻止，用户仍能进入时先确认策略是否处于仅报告状态。|caeval logs|signin caadmin|activity
+risk|signrisk|登录风险|Sign-in risk|评估某一次登录请求由非账号本人发起的可能性。|策略可针对特定登录事件要求额外验证或采取其他动作。还需区分用户层面的风险。|某次异常登录被要求再次验证，之后的正常会话可能得到不同结果。|risktypes risk|userrisk signin ca|activity
+risk|userrisk|用户风险|User risk|综合相关检测，评估身份本身受到侵害的可能性。|针对用户的风险处理与一次登录挑战是不同机制。风险状态、修正措施与策略共同影响访问。|用户完成一次多重验证后，管理员仍需查看用户风险是否已经解决。|risktypes risk|signrisk sspr ca|shield
+directoryrole|appdeveloper|应用开发人员|Application Developer|在组织限制普通用户注册应用时，可向合适人员分配用于创建应用的目录角色。|创建和维护自己负责的注册，与管理整个目录的应用、代表全组织批准权限是不同能力。|课程项目的开发者能够创建测试注册，仍需管理员审查高权限 API 请求。|roles app|appowner registration adminconsent|code
+ca|workloadca|工作负载访问策略|Conditional Access for workload identities|将受支持的条件访问策略应用于工作负载服务主体，用于约束非交互式访问。|适用对象和可选控制与用户策略不同。不能假设用户 MFA 策略、组分配或托管标识都适用。|后台服务的登录异常需要检查工作负载对应策略与服务主体登录记录。|workloadca entwork|workload sp managed|shield
+ca|secdefault|安全默认值|Security defaults|目录可使用预配置的基础身份保护，例如要求注册多重验证并阻止旧式身份验证。|这是租户级的基线。采用自定义条件访问方案时要审查两者的适用关系和保护覆盖。|小型组织先了解现有默认保护，再评估是否需要按应用和设备细分要求。|secdefault ca|mfa authmethod|shield
+#secure
+defender|endpointdef|终端防护|Defender for Endpoint|汇集终端安全信号，支持检测、调查和响应设备上的威胁。|安全控制台中的设备组、角色和工作负载权限决定可见性和响应能力。Intune 管理范围另行配置。|安全分析员可调查指定设备的警报，但未必有权改写设备配置。|defendpoint defender|intune compliance|shield
+defender|clouddef|云安全态势|Defender for Cloud|对云工作负载的配置与威胁提供安全建议、警报和防护能力。|查看建议与更改目标资源需要分别授权，修复动作仍受订阅和资源作用域控制。|审核人员可以查看存储安全建议，是否能改网络规则还要核对 Azure 角色。|defcloud azbuilt|azure storage policy|shield
+defender|maildef|邮件与协作防护|Defender for Office 365|面向邮件及受支持协作内容提供防钓鱼、链接和附件防护。|查看告警、操作隔离项目和管理防护策略的权限应分开核对，也要确认服务许可。|邮件被隔离时，普通收件人能否释放由隔离策略及其权限决定。|defmail defender|mail mailrole|mail
+purview|pvaudit|统一审核|Microsoft Purview Audit|帮助在支持的 Microsoft 365 工作负载间检索用户和管理员活动。|需具备相应审核角色，记录可见性、保留期和事件种类会受设置及许可影响。|调查一个共享链接的创建时间时，结合共享记录和对应工作负载的审核活动。|pvaudit audit|sharing audit|activity
+purview|irm|内部风险管理|Insider Risk Management|按组织定义的策略帮助授权团队识别和调查潜在内部风险。|处理告警、调查案例和查看内容涉及专门角色及隐私控制。单项风险信号不足以给出人员结论。|合规团队按职责分离原则安排策略维护和案例复核。|pvirm|dlp ediscovery|shield
+label|encryptlabel|标签加密|Sensitivity label encryption|敏感度标签可为受支持内容配置加密及使用权限。|拿到文件的访问链接后，接收人还可能需要符合加密授权才能打开、复制或打印。|外部评委能打开站点，但文档限定组织内部阅读时仍可能无法打开文件。|pvencrypt label|driveitem sharing|lock
+intune|intunerole|Intune 角色|Intune RBAC|角色决定可以执行哪些终端管理操作，分配结合管理员成员、管理范围与标记。|核对角色动作、范围组和适用的范围标记，区分目录角色和 Intune 自身管理权限。|服务台可以查看某组设备信息，未必能更改配置或执行远程操作。|intunerbac intunescope|scopetag device|badge
+intune|scopetag|范围标记|Intune scope tags|用标记限制管理人员可见的受支持对象，有助于在同一组织内分部门管理。|标记、范围组与角色权限各自决定不同边界。仅设置标记不会授予编辑设备策略的动作。|不同校区管理各自设备对象，统一管理员按照分配跨校区查看。|intunescope intunerbac|intunerole compliance|ticket
+intune|appguard|应用保护策略|Intune app protection policies · MAM|针对受支持应用中的组织数据实施保护，可用于部分未注册到设备管理的场景。|应用数据受保护和整台设备被管理或合规不是同一个状态。是否放行由目标资源的策略决定。|个人手机可以在受管应用内打开附件，但可能无法复制到个人应用。|intuneapps ca|compliance unmanaged|shield
+intune|configprofile|设备配置文件|Device configuration profile|管理员把受支持的系统设置按用户或设备组分配到终端。|部署配置、评估设备是否合规，以及根据合规性放行资源是相互配合的不同环节。|要求设备设置屏幕锁后，另由合规策略评估设备状态。|intuneconfig compliance|compliance ca|monitor
+#apps
+registration|appid|应用程序 ID|Application (client) ID · appId|标识应用定义的客户端标识符。多租户应用在不同租户中的服务主体可以共享同一个 appId。|appId 可用于匹配应用与各地实例。它是标识符，单独知道它无法证明调用者身份。|比较两个租户中的同一 SaaS 应用时，先对齐客户端 ID，再核实本地实例。|app appapi spapi|sp objectid tenantapp|blocks
+appid|objectid|对象 ID|Object ID · id|目录中的每个应用对象、服务主体或用户都有自己的对象标识。|同一应用注册与本地企业应用的对象 ID 不同。引用角色主体时要根据操作选择相应目录对象。|给后台应用分配 Azure 角色时，核对的是目标租户的服务主体对象。|app appapi spapi|sp azassign user|badge
+registration|manifest|应用清单|Application manifest|应用对象的配置表示，可包含登录受众、平台地址、请求的 API 权限和对外公开的角色等。|读写应用配置需要相应管理权限。在清单中列出权限需求不会自动生成目标租户的同意记录。|开发者新增读取范围后，管理员看到请求发生变化，还需审核实际授权。|manifest appapi req|req approle optionalclaims|code
+manifest|optionalclaims|可选声明|optionalClaims|资源或客户端应用在支持的令牌类型中选择希望包含的附加声明。|访问令牌由目标资源的配置影响。客户端修改自己的清单无法任意改变 Microsoft Graph 的访问令牌。|希望在自建 API 的令牌中取得额外属性，应检查资源应用的配置与支持范围。|optional claims|access idtoken expose|list
+registration|publisher|发布者验证|Publisher verification|通过微软认可的程序确认应用发布组织的身份，便于用户和管理员辨识来源。|验证状态可作为同意策略的条件。仍需核实权限范围、数据处理约定和应用用途。|面对两个名称相似的应用，管理员会同时比对发布组织、客户端 ID 和请求权限。|publisherv consent|appid consent sp|verified
+registration|appowner|注册所有者|Application owner|应用注册所有者可以在其负责的应用上管理相应配置和凭据。|企业应用的所有者关系需要单独核实。成为注册所有者不会自动成为全局管理员，也不会获得用户文件读取权。|项目团队更换维护人员时，同时清点应用定义和本地企业应用的所有者。|appapi appowners roles|owner spowner credential|user
+redirect|publicclient|公共客户端|Public client · SPA / native|在用户控制的设备或浏览器中运行，不能可靠保存可供全部安装实例共用的客户端机密。|登录方式要与平台注册和返回地址匹配。交互式登录后的委托访问仍受用户和 API 权限限制。|浏览器中的单页应用使用授权码和 PKCE，不把服务器端凭据放进网页。|clients code redirect|pkce confidential scope|window
+redirect|confidential|机密客户端|Confidential client|在能够保管凭据的受控服务端执行客户端身份验证，可参与委托或应用身份流程。|能认证客户端与已取得目标 API 授权是两个问题。机密客户端也可能代表用户调用。|业务系统的服务器登录用户后读取其日历，另一个计划任务则以自身身份运行。|clients client obo|publicclient credential apppermission|workload
+redirect|pkce|PKCE|Proof Key for Code Exchange|把一次授权码的兑换与发起请求的客户端实例关联起来，是单页应用授权码流的重要部分。|该机制保护授权码流程。用户可读的文件、已同意的范围仍须由资源服务判断。|页面完成登录并拿到授权码，文件访问仍要等目标 API 接受访问令牌。|code|authcode publicclient access|shield
+credential|clientsecret|客户端机密|Client secret · passwordCredentials|服务器应用可使用有期限的机密进行客户端身份验证。凭据值应只由受控服务保管。|维护凭据属于敏感管理操作。定期检查责任人、到期日和使用位置，避免把秘密放入前端、仓库或日志。|后台同步服务的运维人员定期核对凭据到期时间和替换计划。|cert client|certificate federation confidential|lock
+credential|certificate|证书凭据|Certificate · keyCredentials|应用可登记证书的公钥信息，持有对应私钥的受控服务用它证明应用身份。|登记一个证书不会扩大已同意的权限。证书有效期和私钥访问由相应系统分别控制。|服务器证书更新后，维护人员核查新凭据和旧凭据的有效期。|cert appapi|clientsecret vault client|key
+expose|appuri|应用 ID URI|Application ID URI · identifierUris|标识自建 API 的资源命名空间，常作为公开权限范围完整名称的前缀。|它和接收登录结果的重定向 URI 用途不同。API 仍需校验面向自己的令牌和其中的授权信息。|客户端申请某个业务 API 的读取范围时，用资源标识与范围名共同定位。|expose appapi|redirect scope audience|link
+expose|preauthorized|预授权客户端|Authorized client applications|资源 API 可以为指定客户端预授权所公开的一组委托范围，减少相应用户同意提示。|适用范围限于配置的客户端与权限组合。仍要执行用户身份、资源访问和 API 自身的业务检查。|内部客户端已被课程 API 预授权，教师仍只能读取业务系统分配给自己的课程。|expose|scope appid consent|check
+sp|spowner|企业应用所有者|Enterprise application owner|在本地租户管理指定服务主体的设置，例如支持的单点登录或用户分配。|对企业应用的所有权与开发方应用注册的所有权各自有记录，也不自动提供对其他应用的管理权。|应用供应商维护注册，客户组织的负责人维护本地分配。|appowners spapi|appowner assignuser sso|user
+sp|gallery|应用库|Microsoft Entra application gallery|提供预集成的 SaaS 应用模板，便于在组织中建立企业应用并配置连接。|添加到应用库、分配使用人员、完成单点登录和供应商侧开通账号分别核对。|从库中添加考勤系统后，管理员继续设置登录属性和账号预配。|gallery sso|scim assignuser|grid
+assignuser|requireassign|要求分配|Assignment required · appRoleAssignmentRequired|可要求用户或调用方在获得应用访问前存在合适的分配。|应按场景检查用户、直接组和应用角色分配，以及微软说明的例外。登录后的业务权限另由应用判断。|用户看到了应用的公开介绍页，但登录受限入口时必须先得到分配。|required assignuser|assignment group apppermission|lock
+grant|principalgrant|个人委托同意|consentType · Principal|委托权限记录可以只覆盖一个指定用户，记录中关联该用户、客户端与资源服务主体。|不能把一个人的委托同意套用给全组织。每次调用还需要对应用户有效的访问上下文。|一位老师同意日历工具访问自己的日历，不会替其他老师作出相同决定。|delegated permissions|allgrant scope user|user
+grant|allgrant|全员委托同意|consentType · AllPrincipals|管理员可为组织用户统一同意指定客户端对目标资源的委托范围。|全员委托授权仍要代表用户执行，读取能力还受该用户本人权限约束。后台独立访问采用应用权限。|组织统一同意读取个人资料后，不同学生调用个人资料接口仍得到各自的信息。|delegated adminconsent|principalgrant scope apppermission|users
+adminconsent|approval|同意审批流程|Admin consent workflow|用户无法自行同意应用所需权限时，可以按组织配置发起审核请求。|提交、审核与实际授予权限是不同环节。审核人员能否批准取决于自身角色和权限类型。|项目成员提交权限申请后，负责人先确认用途与最小范围，再检查实际的授权记录。|consentflow adminconsent|appadmin consent grant|check
+sp|resourceapi|资源服务主体|Resource service principal · resourceId|目标 API 在本租户也有服务主体。委托记录和应用角色分配都会指向资源一侧的目录对象。|区分发起调用的客户端与接收调用的资源。分配给不同资源的同名角色不能互换。|业务应用同时访问 Graph 和内部 API 时，应分别核对两个资源实例上的授权。|spapi delegated assign|graph appid assignment|boxes
+sso|samlsso|SAML 登录|SAML 2.0 · SSO|身份提供方把身份信息以 SAML 断言交给服务提供方，用于建立应用会话。|双方需要一致的标识、回复地址、签名验证与属性映射。登录成功后应用仍独立判断业务角色。|教务系统能识别用户身份，但教师菜单由系统中的教师角色控制。|saml sso|mapping assignuser idtoken|key
+scim|mapping|属性映射|Provisioning attribute mappings|决定自动预配怎样匹配源对象与目标账户，并将选定属性传给目标应用。|核对匹配属性、同步方向和作用域。配置登录声明并不会自动同步外部系统中的账号信息。|教职工改名后，管理员检查预配映射与同步日志，确认原账户被更新。|mapping scim|upn samlsso|sync
+sp|workload|工作负载标识|Workload identity|应用、服务主体和托管标识让软件工作负载拥有可识别、可授权的身份。|核查实际执行身份、令牌资源、应用权限和下游授权。维护人员的个人角色不会自动传给后台任务。|定时作业使用自己的身份读取存储，任务创建者离职后仍需管理该身份的权限。|entwork midentity|managed apppermission azassign|workload
+managed|sysmi|系统分配标识|System-assigned managed identity|托管标识与启用它的 Azure 资源绑定，标识生命周期随该资源管理。|启用后还需给它授予目标资源权限。重新创建资源时不要假定旧主体分配自动可用。|函数应用用自己的标识读指定容器，无需在应用内保存共享凭据。|midentity blob|usermi functions blobreader|azure
+managed|usermi|用户分配标识|User-assigned managed identity|作为独立 Azure 资源管理，可以关联到多个支持的计算资源。|分配身份给计算资源和给身份授下游权限是不同能力。多个工作负载共用时，应评估共同的访问范围。|两台处理相同任务的虚拟机共用只读标识，删除其中一台不会自动删除标识。|midentity|sysmi vm azassign|azure
+workload|agentidentity|智能体标识|Microsoft Entra Agent ID|受支持的智能体可以拥有专用服务主体，在目录中独立被识别和管理。|智能体的授权、创建方的个人权限和责任人关系分别核对。可用功能取决于产品、租户和许可。|会议助理有自己的目录身份，不能由此推断它可读取所有人的日历。|agentid|agentblue agentsponsor apppermission|spark
+workload|agentblue|标识蓝图|Agent identity blueprint|蓝图定义一类智能体使用的身份验证配置，为智能体标识提供创建和管理基础。|区分管理蓝图、创建具体实例和授权实例访问组织数据，各自需要对应权限。|同类客服智能体采用统一身份配置，不同实例的数据范围仍需分别审查。|agentblue agentid|agentidentity registration credential|blocks
+workload|agentsponsor|智能体责任人|Agent sponsor|可为智能体指定负责的人员或组，便于生命周期管理和责任追踪。|责任人关系本身不能替代授权，也不会把个人邮箱或文件权限自动赋予智能体。|团队变更时，先更新责任人，再复核该智能体仍需哪些数据权限。|agentid|agentidentity group review|user
+#tokens
+graph|graphme|当前用户|Microsoft Graph · /me|在委托调用中指向当前登录用户。可在用户对象下继续访问其获准使用的相关资源。|此入口需要登录用户。纯应用身份没有“本人”，访问用户资料时要使用目标用户路径并核实所需应用权限。|登录后展示自己的显示名可使用相应委托权限，后台批处理不沿用这条调用路径。|me graphbase permref|scope apppermission user|user
+graph|graphusers|用户集合|Microsoft Graph · /users|提供按标识访问或列出目录用户的资源入口，返回属性取决于查询和调用方权限。|读取基本资料、完整用户资料和敏感属性可能需要不同权限。能列用户不代表能读取用户的文件或邮件。|制作成员目录时，仅显示姓名和联系方式，避免索取不需要的数据。|me permref|user graphme membershipapi|users
+graph|membershipapi|成员关系查询|memberOf · transitiveMemberOf|直接成员关系列出当前对象直接加入的容器。传递关系还可向上包含间接加入的容器。|隐藏成员和无权读取的对象可能限制结果内容。目录关系不会自动替每个应用计算有效访问权。|比较某同学直接加入的项目组与其上级组，解释为什么只能登录部分应用。|membership transitive|nested group requireassign|tree
+graph|graphversion|API 版本|v1.0 · beta|稳定接口和预览接口可以有不同字段、可用操作及支持承诺。|接口可用与权限获准要分别核对。预览行为可能改变，不能假设切换版本会扩大权限。|项目准备上线时，核实依赖的字段是否在稳定版本中已有正式支持。|graphversion|graphusers graphdelta|code
+graph|graphdelta|增量同步|delta query · deltaLink|跟踪支持资源的新增、更新和删除，减少反复获取完整数据集的需要。|同步状态只记录进度。后续请求仍须具备有效授权，并处理状态过期、范围变化和本地副本治理。|通讯录首次同步后，服务只继续获取本轮变化的用户。|graphdelta|gpaging notify graphusers|sync
+graph|notify|变更订阅|Change notifications · subscription|应用可订阅受支持资源的变更通知，并在到期前续订。|创建订阅需要匹配目标资源的权限。收到变化信号不意味着可以任意读取全部正文。|收到文档库发生变化的通知后，用已批准的访问范围同步相关条目。|notify graphdelta|driveitem graphdelta|activity
+graph|gpaging|结果分页|@odata.nextLink|超过单页容量的集合可能返回后续页面链接。需要按服务提供的链接继续读取。|遍历页数不会扩大原来的可访问范围。要区分“只看到了第一页”和“权限限制了可见对象”。|项目组目录显示的用户数偏少，先确认是否已处理完所有返回页。|gpaging|graphusers graphdelta|list
+graph|graphbatch|批量请求|JSON batching|把多个可独立处理的 Graph 操作封装到一个批次中，减少往返开销。|每个子请求独立授权、限流和报告结果。外部批次成功不保证其中的每个资源都已返回。|同时查看本人资料和站点信息时，个人资料可以成功，站点请求可能被拒绝。|graphbatch throttle|graphme selected throttle|layers
+graph|throttle|服务限流|HTTP 429 · Retry-After|服务可能为控制负载而暂缓请求，并提示客户端何时重试。|资源已授权也可能遇到限流。应区分请求频率、身份验证失败和授权不足，按响应建议退避。|导出较大的目录清单时遇到限流，等待后续重试比扩大权限更合适。|throttle graphbatch|graphdelta gpaging|clock
+graph|searchapi|组织搜索|Microsoft Search API|从支持的 Microsoft 365 内容和外部连接内容中查询与任务相关的结果。|可搜索内容受资源类型、调用身份、相应权限与索引状态限制。搜索结果也可能因索引延迟而变化。|项目成员能搜到自己可见的文档，其他班级的受限内容应保持不可见。|graphsearch|connector site driveitem|search
+searchapi|connector|外部连接器|Microsoft 365 Copilot connectors|把受支持的外部内容接入 Microsoft 365 搜索与相关体验。|连接器的索引权限与用户查看结果的权限不同。外部内容需正确映射身份和访问控制信息。|把设备借用记录接入内部搜索时，保持源系统的人员可见范围。|graphconn gsearch|externalitem copilot|network
+connector|externalitem|外部索引项|externalItem · acl|连接器使用外部项目描述源内容、可查询属性和访问控制列表。|索引项 ACL 需要跟随来源变化更新。外部数据源与索引之间的同步延迟可能影响搜索可见性。|文档改为仅项目组可见后，也要检查外部索引项是否已同步权限变化。|gsearch graphconn|searchapi securitygroup|file
+access|audience|令牌受众|aud · Audience|表示令牌打算交给哪个资源服务，受众标识形式可能随令牌版本而不同。|接收方需要校验令牌确实面向自身，并继续检查签发者、有效期与具体权限。|签给 Microsoft Graph 的访问令牌，不能被内部课程 API 当作自己的访问令牌。|validate claims|appuri resourceapi|badge
+claims|scproles|范围与角色声明|scp · roles|委托范围通常通过 scp 表达，应用角色可通过 roles 表达，用户本身也可能被分配应用角色。|资源方应结合调用上下文和权限设计判断。仅凭出现 roles 字段无法断言这是后台程序调用。|API 分别检查用户授权的读取范围和业务审批人角色。|validate claims approle|scope assignment apppermission|list
+claims|tenantclaim|租户与对象声明|tid · oid · iss|这些声明分别帮助资源识别租户、目录中的主体对象及签发者。|多租户应用应确认签发者与允许的租户范围，并在正确目录上下文中理解对象 ID。电子邮件地址可以变化。|同一外部人员进入两个资源租户后，系统分别关联各自的目录对象。|claims validate|objectid tenant collab|building
+access|cae|持续访问评估|Continuous Access Evaluation · CAE|支持此机制的服务可以响应关键身份或策略事件，提前重新评估访问。|访问令牌还未到期不保证请求始终成功，实际响应取决于资源、客户端和事件是否受支持。|账号停用后，一些支持持续评估的服务会要求客户端重新获取授权。|cae ca|refresh signin|activity
+selected|listsselected|指定列表|Lists.SelectedOperations.Selected|把应用的资源访问范围限定到明确指定的 SharePoint 列表。|分别核对权限同意、列表上的显式分配和访问令牌。若另有更宽权限，需要独立评估。|只允许报名服务读取报名列表，站点中的其他列表不在本次授权内。|selected|list itemsselected apppermission|list
+selected|itemsselected|指定列表项|ListItems.SelectedOperations.Selected|在受支持场景下，将授权范围进一步缩小到一个或一组具体列表项。|需要给目标项分配合适角色。项目级分配会影响权限继承和独立权限范围数量。|评审工具只处理已指派的报名记录，其他记录继续使用原有权限。|selected|listitem listsselected inheritance|ticket
+selected|filesselected|指定文件|Files.SelectedOperations.Selected|可对文件或文档库中受支持的文件夹进行细粒度授权。|同意该权限后，仍要明确分配相应对象。核对目标、访问角色、令牌与其他已有权限。|读取一份批准的预算表，不需要因此开放整个团队文档库。|selected|driveitem folder library|file
+graph|extension|目录扩展数据|Microsoft Graph extensibility|受支持对象可以使用不同类型的扩展保存应用特定字段，减少业务属性与标准字段混用。|扩展类型、架构所有者和目标资源决定可执行的操作。不要把可读取的扩展字段当作存放秘密的地方。|课程应用需要一个额外的业务编号时，先评估对象支持的扩展方式与数据治理规则。|directoryperm|graphusers appid secattr|blocks
+#azure
+azrbac|azassign|Azure 角色分配|Role assignment · principal / role / scope|把用户、组、服务主体或托管标识与角色定义、作用域关联起来，可附带支持的条件。|核对当前作用域、祖先分配和适用的拒绝分配。应用的客户端 ID 和被分配主体的目录对象 ID 不可混用。|给处理程序在单个存储容器授读取角色，无需把它设为整个订阅的所有者。|azassign azrole azscope|roledef sp managed|badge
+azrbac|dataactions|控制面与数据面|Actions · DataActions|Azure 角色可以区分管理资源配置的操作和直接访问资源内数据的操作。|NotActions 或 NotDataActions 从一项角色定义中扣除操作，其他角色仍可能授予。它们与拒绝分配的效果不同。|能看到存储账户配置，不代表可以直接通过 Entra 身份读取某个 Blob。|azdef azrole azdeny|reader blobreader deny|layers
+azrbac|accessadmin|用户访问管理员|User Access Administrator|在授予的 Azure 作用域内管理用户和其他主体对资源的访问。|其核心能力是访问管理。是否能更改业务资源或读取数据，要核对其他适用操作与角色。|项目授权人员能给研究助理授读取权限，未必可以修改计算实例。|azbuilt azassign|azowner contributor roledef|user
+azrbac|rbacadmin|RBAC 管理员|Role Based Access Control Administrator|面向 Azure RBAC 角色分配管理的内置角色。可在限定范围内委派访问管理。|核实具体角色操作及可能存在的角色分配条件，不能把该 Azure 角色等同于目录特权角色。|负责人只管理一个资源组的角色分配，无法由此更改租户的用户管理员。|azbuilt azcondition|accessadmin condition pra|badge
+arm|bicep|资源部署模板|Bicep · ARM deployment|用声明式文件描述目标 Azure 资源及其属性与依赖关系。|执行部署的主体需要部署操作和目标资源写入权。模板还包含角色分配时需另外检查对应授权。|一份模板能创建应用服务，并不意味着同一身份还能给服务授角色。|azbicep arm azassign|resource azassign devpipeline|code
+policy|initiative|策略计划|Azure Policy initiative|把一组策略定义组合起来，便于对同一范围统一分配和评估。|创建定义、分配策略、执行修正和操作实际资源需要分开核对。策略合规也不能证明用户拥有资源访问权。|项目订阅共同采用允许区域、标签和安全配置的基线。|policy azrole|mg resource condition|list
+#workloads
+storage|blobreader|Blob 数据读取者|Storage Blob Data Reader|允许在角色覆盖范围内读取和列出相应的 Blob 数据。|要确认数据作用域、身份、网络与适用条件。只读授权不包含任意写入或删除能力。|助教只能下载已收集的作品文件，无法覆盖提交记录。|blob azbuilt|blob dataactions reader|eye
+storage|blobwriter|Blob 数据参与者|Storage Blob Data Contributor|提供对相应容器和 Blob 的读写、删除等数据管理能力。|它的对象是 Blob 数据，不能由此推断有权管理订阅或其他类型存储服务。|成果收集服务可以写入指定容器，其他容器继续单独授权。|blob azbuilt|blob blobreader contributor|edit
+storage|fileshare|Azure 文件共享|Azure Files · SMB / NFS|由 Azure 提供的托管文件共享，适合文件服务器与需要共享目录的工作负载。|访问模型与协议和身份配置有关。使用基于身份的 SMB 时，要同时关注共享级权限与文件目录 ACL。|办公室文件服务器迁移后，教师可打开共享根目录，财务子目录仍保持独立授权。|azfiles azbuilt|vnet endpoint onedrive|folder
+storage|storqueue|队列存储|Azure Queue Storage|让应用将工作项写入队列，由后续任务异步处理。|读取、发送和处理消息可以分配不同的数据角色。管理账户配置的角色不直接代表消息处理权。|报名网站只负责提交任务，后台程序领取任务并生成回执。|azqueue azbuilt|servicebus functions dataactions|list
+storage|tabledata|表存储|Azure Table Storage|使用分区键和行键定位非关系型实体，适用于结构较简单的记录。|表数据读取、写入和存储账户配置分别授权，需确认角色支持目标服务。|活动状态查询程序可以读取记录，但不能改写处理结果。|aztable azbuilt|cosmos storage dataactions|database
+storage|sas|共享访问签名|Shared access signature · SAS|为目标存储资源委派限定范围、权限和有效期的访问，可用类型取决于服务和签发方式。|签名 URL 需作为敏感凭据保管。访问范围由签名及服务设置约束，不能靠收回某个用户界面入口判断它是否失效。|经批准的临时下载应评估可读对象、截止时间及相应撤销机制。|azsas|blob sharing externalshare|clock
+vault|kvkey|密钥对象|Key Vault · Key|保存供应用执行受支持密钥操作的对象，并管理版本和使用属性。|读取元数据与获准执行签名等操作分别授权，管理保管库资源也不等于获准执行全部密钥操作。|文档签署服务取得使用指定密钥的授权，人员仍按各自角色维护配置。|azkeys kv|kvsecret kvcert dataactions|key
+vault|kvsecret|机密对象|Key Vault · Secret|保存需要保护的敏感配置值及其版本。应用通常通过受控工作负载身份读取。|Key Vault Reader 可以查看相应元数据，读取机密内容需要适用的数据访问权限，例如 Key Vault Secrets User。|应用能列出配置名称，仍需明确的数据授权才能取得配置值。|azkeys kv|managed clientsecret kvkey|lock
+vault|kvcert|证书对象|Key Vault · Certificate|在保管库中管理证书生命周期，并与相应密钥、机密对象产生关联。|读取证书公开信息和访问私钥材料是不同操作，实际可用性还与导出策略和数据角色有关。|证书维护人员可以跟踪到期日，应用只获取完成业务所需的权限。|azkeys kv|certificate kvsecret|badge
+vm|disk|托管磁盘|Azure managed disks|提供与虚拟机配合的独立块存储资源，可用作系统盘或数据盘。|对虚拟机的操作与对磁盘、快照的操作需要核对相应资源权限。操作系统内的文件权限还有单独判断。|项目可查看主机状态，不能由此推断可导出磁盘或查看所有文件。|azdisks azbuilt|storage backup|database
+vm|vmss|虚拟机规模集|Virtual Machine Scale Sets|把多台虚拟机作为一组部署、更新与弹性伸缩。|更改规模集配置、管理实例和登录虚拟机涉及不同权限。还要检查关联的网络与磁盘。|竞赛期间按负载增加实例，应用操作人员仍不具备主机管理员权限。|azvmss azbuilt|disk vnet|layers
+aks|acr|容器注册表|Azure Container Registry · ACR|存储和分发容器镜像及其他受支持的构件。|推送、拉取、仓库级授权和管理注册表分别判断。还要核对注册表使用的权限模式与实际部署身份。|流水线可以发布镜像，运行集群仅获准拉取需要的镜像。|azacr azbuilt|devpipeline containerapps|boxes
+aks|containerapps|容器应用|Azure Container Apps|运行容器化应用和作业的托管服务，可配置版本、入口和伸缩规则。|部署权限、读取镜像的身份以及应用访问其他服务的身份彼此独立。|图像处理任务可按队列长度伸缩，但只向指定存储位置写入结果。|azcontainer midentity|acr managed storqueue|boxes
+vnet|subnet|子网|Subnet|将虚拟网络的地址空间划分为可放置资源和应用网络控制的区段。|能查看虚拟网络配置不代表能把资源加入任意子网。连通性也不代替服务身份验证。|数据库和计算服务位于不同子网，按需求配置允许的网络流量。|vnet aznet|nsg endpoint|network
+vnet|nsg|网络安全组|Network Security Group · NSG|按优先级、方向、协议、地址和端口等条件评估网络流量。|修改规则需要网络管理权限。流量获准到达目标后仍需符合应用或数据服务的授权要求。|允许应用服务器连接数据库服务，并不授予数据库中表的读取权。|aznsg aznet|subnet sql|shield
+vnet|peering|网络对等互连|Virtual network peering|在支持的虚拟网络之间建立私有连接，让资源使用私有地址通信。|连接需要两侧相应配置与权限，不能把一对网络的互连自动延伸到任意第三个网络。|共享服务网络与两个项目网络互连，两个项目之间的连通性需另行设计。|azpeering aznet|subnet nsg|network
+vnet|dns|DNS 区域|Azure DNS · Private DNS|管理域名的 DNS 记录，专用 DNS 区域可为已连接的虚拟网络提供名称解析。|修改记录、链接虚拟网络和访问解析出的业务资源分别授权。解析正确也不能保证服务接受请求。|服务切换到专用终结点后，客户端需要解析到预期的私有地址。|azdns azdomain|endpoint domain|globe
+monitor|logworkspace|日志工作区|Log Analytics workspace|集中存储并查询 Azure Monitor 日志，可接入资源、应用与其他数据源。|可见内容受到访问模式、工作区或资源权限、表权限及采集配置影响。|应用维护人能查自己服务的日志，无法仅凭这一点查看整个组织的日志。|azlog azbuilt|sentinel insights|database
+monitor|insights|应用洞察|Application Insights|收集请求、失败、依赖和性能等遥测数据，帮助理解应用运行状况。|读取遥测与修改应用配置不是一组权限。应评估采集字段，避免把业务隐私保存在日志中。|发布新版本后，维护人员比较请求耗时和失败率。|azapm azlog|webapp logworkspace|activity
+monitor|activitylog|Azure 活动日志|Azure Activity Log|记录订阅范围内的管理操作和相关平台事件，例如资源创建或配置修改。|管理面事件和服务数据访问日志分开。想确认谁读了某个 Blob，应核对相应数据面日志。|查找是谁删除资源组时首先核对订阅活动日志。|azactivity monitor|subscription audit logworkspace|list
+monitor|alert|监视警报|Azure Monitor alerts|使用指标、日志或活动事件条件识别异常，可关联操作组通知相关人员。|接收告警、修改规则和操作被监控的资源是独立职责。|值班人员能收到容量告警，扩容仍由有权限的人员执行。|azalerts monitor|activitylog logworkspace|activity
+azure|backup|Azure 备份|Azure Backup|通过受支持的保管库、备份策略和恢复点保护工作负载。|配置备份与执行恢复可能涉及不同资源和操作。恢复目标及其后续数据访问需要单独确认。|项目把虚拟机数据恢复到隔离环境，只有获准人员可以验收。|azbackup azbuilt|disk vm storage|sync
+azure|integration|应用集成|Azure integration services|连接面向请求的 API、工作流、业务消息和事件，让不同系统协同工作。|分别记录调用方、触发器、连接身份、目标服务和每一跳需要的权限。|报名系统接收申请后发送任务，由后续工作流生成通知。|azlogic azapim azbus|functions managed|network
+integration|servicebus|服务总线|Azure Service Bus|支持队列与主题订阅的消息服务，可把需要可靠处理的任务从生产者交给消费者。|发送、接收与管理实体可由不同角色承担。按实际消息实体和访问方式核对。|审批程序接收待处理消息，前台服务只向队列发送。|azbus azbuilt|storqueue functions|list
+integration|eventgrid|事件网格|Azure Event Grid|把资源事件按订阅发送到支持的目标，适合响应状态变化。|创建事件订阅、完成事件交付和在目标端处理数据涉及不同授权。|文件上传事件触发处理任务，任务的存储读取权限仍需独立授予。|azevent|blob functions notify|activity
+integration|apim|API 管理|Azure API Management|通过网关、产品和策略管理对后端 API 的访问及发布。|网关的订阅或调用策略、令牌校验和后端身份各有职责。Azure 资源订阅与 API 产品订阅不同。|对外统一发布课程接口，后端根据用户的课程范围过滤记录。|azapim|expose access resourceapi|network
+integration|logicapps|逻辑应用|Azure Logic Apps|用触发器、操作与连接器编排服务间的自动化流程。|修改流程的权限和每个连接执行时使用的身份都要核对。部分连接支持托管标识。|定期整理工单时，使用仅能访问指定业务系统的连接。|azlogic midentity|managed flows|sync
+sql|postgres|PostgreSQL|Azure Database for PostgreSQL|托管 PostgreSQL 服务提供独立的服务器、数据库和相应运行配置。|面向 Azure 的资源管理角色、网络准入和数据库内部角色需分别判断。|数据库运维人负责计算规格，分析人员只获准查询指定视图。|azpg azrole|subnet endpoint|database
+devops|devproject|DevOps 项目|Azure DevOps project|项目组织代码库、工作项、流水线等开发协作资源。|项目成员身份、访问级别与单项资源权限共同决定使用能力，不能由 Azure 订阅角色推断。|外部协作者可以查看工作项，但未被授予私有代码库读取权。|devproject devops|devrepo devpipeline|folder
+devops|devrepo|代码仓库|Azure Repos · Git repository|管理项目中的源代码、分支和变更记录。|读取、贡献和分支级权限可以分别配置，合并还受分支策略限制。|学生可向开发分支提交修改，进入主分支则需通过评审。|azrepos devproject|devproject devpipeline|code
+devops|devpipeline|部署流水线|Azure Pipelines|把构建、测试和部署组织成可执行的任务，可引用环境、仓库和服务连接。|编辑或运行流水线、使用受保护资源、通过审批和写入 Azure 目标是不同检查点。|编译已通过，部署阶段仍需获准使用生产环境对应的服务连接。|azpipes devproject|devproject federation bicep|sync
+#files
+spsite|teamsite|团队站点|SharePoint team site|支持团队协作的站点，可以连接 Microsoft 365 组，也有不连接组的情形。|连接组的团队站点通常通过组维护所有者和成员。核对站点独立授权以及文档库的例外。|学生加入课程团队后，通常可以进入对应团队站点的共享文档库。|spmodern teamfiles|mgroup team library|sharepoint
+spsite|commsite|通信站点|Communication site|以发布新闻、专题页面和面向较多读者的信息为主要目的。|通常通过 SharePoint 权限组管理，区分少量编辑人员与广泛阅读人员，发布页面不会开放所有关联资料。|学校新闻主页允许全体阅读，供稿团队才能编辑文章。|spmodern|sitepage spvisitors spmembers|sharepoint
+spsite|sitepage|站点页面|sitePage · Site Pages|SharePoint 页面包含版面、文本及组件，可展示文档、列表或其他服务的内容。|页面本身、其引用的内容和底层数据服务分别检查访问。能看到页面不代表每个组件都有数据。|教师可浏览项目介绍页，但页面中的受限报表仍提示需要授权。|gpage spmodern|library list powerbi|window
+spsite|sitequota|站点存储配额|Site storage limit|组织可以使用自动存储管理或按站点配置存储上限。|达到容量上限和缺少编辑权限都可能让上传失败，需要把容量、权限和文件约束分开核对。|项目成员仍有编辑权限，管理员发现站点存储已满后先处理容量问题。|spload spadmin|library versions|database
+site|sporgadmin|SharePoint 管理员|SharePoint Administrator|负责组织级的 SharePoint 与 OneDrive 管理设置、站点管理和共享策略等工作。|管理员角色本身不默认赋予所有站点和所有 OneDrive 的内容访问权。需要按授权流程单独核对。|管理员能调整站点共享上限，但查看某次受限提交仍需对应内容权限。|spadmin roles|siteadmin onedrive externalshare|badge
+spgroup|spowners|站点所有者|SharePoint Owners|默认所有者组通常具有完全控制权限，负责站点设置和访问管理。|以站点实际绑定的权限级别为准。站点所有者、站点管理员和组织级管理员是不同概念。|项目负责人可以维护本站成员，不能因此修改整个组织的外部共享上限。|splevel spmodern|splevel siteadmin sporgadmin|badge
+spgroup|spmembers|站点成员|SharePoint Members|成员通常承担日常协作，在默认配置中常拥有编辑能力。|应检查实际权限级别、成员来源和目标库的独立授权。成为成员不保证能编辑所有站点内容。|课程组成员能联合编辑讲义，成绩列表采用单独权限。|splevel spmodern|spvisitors inheritance mgroup|users
+spgroup|spvisitors|站点访问者|SharePoint Visitors|访问者组通常被授予读取级别，用于只读发布和信息浏览。|读取常允许打开或下载内容，下载控制需另查。若同时拥有其他编辑授权，则不能只按访问者组判断。|评委被加入只读访问者组，但曾获得的单份文件编辑授权仍需复查。|splevel spblock|spmembers directshare blockdownload|eye
+splevel|limited|有限访问|Limited Access|系统可以授予必要的路径访问，让用户到达已单独共享的某个项目。|看到上级位置列出有限访问，不表示用户获准浏览整个站点或同级内容。|外部人员可以通过指定链接打开获批文件，其他文件仍不可见。|splevel|inheritance driveitem|lock
+splevel|contribute|参与权限|Contribute · 参与|默认 Contribute 支持查看、添加、更新和删除内容，通常不包含管理列表结构的能力。|与 Edit 的重要差别是列表管理权限。实际能力取决于当前站点定义的权限级别与其他分配。|活动志愿者能补充登记项，但无需修改报名表的列结构。|splevel|list listitem column|edit
+list|listitem|列表项|listItem · fields|一个列表项保存单条业务记录及其字段。文档库中的文件也可以有相应的列表项表示。|先判断项目是否继承列表权限，再核对单独共享、项目级规则和 API 被授权的资源范围。|同一份申请用列表项保存状态，附件内容另有文件表示。|glist selected|driveitem itemsselected inheritance|file
+list|column|列表列定义|columnDefinition|定义字段名称、数据类型和约束，例如日期、选择项或人员字段。|编辑某条记录与修改列表结构通常需要不同权限。隐藏显示列不能作为机密数据的访问控制。|班主任能更新审核状态，站点维护人员才负责改变状态列选项。|gcolumn splevel|listitem contenttype|grid
+list|contenttype|内容类型|contentType|把一组元数据列和相关行为组织为可复用的内容模型。|管理站点或列表的内容类型与编辑某份文档分别授权。选择某种内容类型不会自动改变文件权限。|通知和合同共用一个文档库，但分别维护日期与审批信息。|gtype|column library|list
+site|restrictedsite|站点访问限制|Restricted Access Control · RAC|在支持的配置中，管理员可以额外规定只有指定组的成员才能进入站点。|用户必须同时符合允许组要求和内容访问权限。仅被列入允许组不会自动得到站点授权。|受邀的评委已有文档共享许可，仍需符合该站点的额外访问限制。|sprestrict|securitygroup sharing odrestricted|shield
+site|blockdownload|禁止下载策略|Block download policy|支持的 SharePoint 或 OneDrive 范围可配置以浏览器查看为主的访问限制。|是否允许下载、同步、打印等需看策略、例外及许可。该策略不会给原无权访问的人新增读取权。|成员可以在线阅读内部手册，下载到本机的操作受到限制。|spblock|onedrive unmanaged spvisitors|lock
+site|containersp|嵌入式容器|SharePoint Embedded · File Storage Container|应用可通过 API 在客户租户中使用专有的文件存储容器，承载应用内文档。|容器类型、应用授权和容器级角色共同影响访问，不能直接把普通团队站点成员规则套用过来。|合同应用用容器存储文件，应用负责人和参与者分别获得所需角色。|spemb|drive graph resourceapi|boxes
+site|containerlabel|站点与组标签|Container sensitivity label|敏感度标签可为受支持的组、Teams 团队与站点设置隐私或外部访问等控制。|给容器应用标签并不会自动给内部每个文件套上相同的文件加密。还需核实内容本身的策略。|团队限制外部人员参与，内部一份机密文件另外使用文件标签保护。|spsens label|team mgroup encryptlabel|shield
+#drive
+drive|drivetype|驱动器类型|personal · business · documentLibrary|Graph 通过 driveType 区分个人账号 OneDrive、工作账号 OneDrive 及 SharePoint 文档库。|访问项目时应识别实际驱动器、租户和资源所有者。不能只凭文件名或本地同步路径判断归属。|一个文件从 Teams 打开，检查其驱动器后发现原件位于团队文档库。|drive teamfiles|team library driveitem|onedrive
+driveitem|remoteitem|远程引用|remoteItem|驱动器中的某些项目指向另一个驱动器中的原始内容，可通过远程引用定位源对象。|建立引用与复制文件不同。源内容的共享和策略变化仍可能影响从该入口访问。|同一共享文件出现在个人盘视图，原件仍由项目组维护。|gshortcut driveitem|sharing library drive|link
+driveitem|packagefile|文件包|package · OneNote notebook|某些文件集合在用户界面中表现为一个整体，Graph 可以通过 package 属性标识它。|需要根据实际文件包和服务支持的操作来判断访问，不能假设所有普通文件操作都适用。|共享 OneNote 笔记本时，优先检查笔记本所在位置与共享范围。|gpackage gnotebook|onenote folder|onenote
+driveitem|versions|版本历史|driveItemVersion|受支持的文件可保留历史版本，数量和期限受文档库及组织的版本策略影响。|能查看当前文件、查看历史版本、恢复或删除版本应分别核对。版本记录也不能替代合规保留策略。|误改讲义后，项目成员先查版本历史，再由有权人员恢复适当版本。|gfile versionhist|retention library recycle|clock
+drive|uploadsession|上传会话|createUploadSession|客户端可以在受支持的位置创建上传会话，分段传输较大的文件。|创建目标项目需要对应写入权。上传会话地址有时效且可能包含敏感授权材料，不应公开共享。|视频上传因网络波动中断，客户端在有效会话内继续传输。|gupload permref|driveitem folder directshare|sync
+drive|recycle|回收站|Recycle Bin|工作账号 OneDrive 与 SharePoint 有相应的删除恢复机制，可用阶段及保留规则取决于服务。|普通成员和站点管理员可以执行的恢复操作不同。合规保留中的副本也未必出现在个人回收站。|学生误删项目文件，先到原件所在站点或个人盘核对回收站。|sptrash retention|offboard siteadmin versions|sync
+onedrive|odrestricted|个人盘访问限制|OneDrive restricted access|在支持的授权和配置下，可以额外限定哪些组的成员可访问特定用户的 OneDrive 内容。|被列入允许组并不直接授予该盘文件权限。已有共享也可能受额外限制。|受保护的个人盘只允许特定协作组进入，组员还需拿到具体文件授权。|odrestrict|restrictedsite directshare securitygroup|shield
+onedrive|unmanaged|非托管设备访问|Unmanaged device access|SharePoint 与 OneDrive 可结合条件访问限制来自非托管设备的操作。|设备被允许在线浏览时，下载和同步仍可能受到限制。查看实际策略范围、例外与设备信号。|学生在借来的电脑上能在线查看课件，无法离线同步整个文档库。|unsync ca|blockdownload compliance ca|monitor
+externalshare|odpolicy|个人盘共享上限|OneDrive external sharing setting|组织可限定单个用户个人盘的外部共享能力。|先看组织级 SharePoint 和 OneDrive 共享上限，再看个人盘设置。更窄的限制可能使部分链接选项不可用。|教师个人盘仅允许已有来宾，不能仅因其他站点开放匿名链接就创建相同链接。|odshare spexternal|anylink peoplelink guest|shield
+sharing|sharepermission|共享权限对象|Graph permission · roles|Graph 可返回文件或文件夹的共享权限记录，包含适用角色、被授予对象及链接等信息。|调用者有权看到哪些记录与其身份相关。一次查询的结果不一定覆盖完整授权路径。|理解某位协作者能否编辑时，把直接授权、上级权限和可用链接放在一起检查。|driveperm permitem|directshare inheritance driveitem|key
+sharing|shareurl|共享资源解析|sharedDriveItem · sharing URL|受支持的共享网址可以指向具体驱动器项目，服务会根据链接与调用上下文判断访问。|获取链接与取得资源权限不同。组织范围、接收人限制、登录要求和到期状态都可能影响结果。|同一网址发给两名用户，只有被指定的接收人能够打开。|gshare driveperm|peoplelink existinglink remoteitem|link
+sharing|linkrole|链接使用角色|View · Edit|共享时可以选择服务支持的查看或编辑等能力，链接面向的人员范围由另一个设置决定。|只读链接本身通常不能撤销用户从其他途径取得的编辑权。禁止下载还需要适用的额外控制。|给已有站点编辑权限的成员发送查看链接，他仍可能有编辑能力。|splink driveperm|directshare spmembers blockdownload|eye
+offboard|handover|文件交接|OneDrive delegation and retention|用户离开后，文件访问移交与个人站点的生命周期由相应组织配置处理。|临时获得访问、复制到团队位置、解除原账号和合规保留是不同环节。要重新核实新位置的权限。|社团换届前将长期材料整理到团队文档库，再验证下一任成员实际能打开。|onedel retention|library orgchart recycle|folder
+sharing|filecollect|文件请求|Request files|在符合服务和组织设置的情况下，可建立面向指定文件夹的文件收集入口。|持有请求链接者可提交文件，但该入口本身不提供浏览文件夹、下载或修改他人提交内容的能力。|收集活动照片时，投稿者只能上传，不必成为图库成员。|filecollect spexternal|folder anylink uploadsession|folder
+onedrive|odsync|同步客户端|OneDrive sync app|把工作账号个人盘及选定的共享文档库与本机目录保持同步。|本地路径和同步状态不能直接表示云端权限。设备策略、同步限制、原件授权与离线副本需要分别核对。|同一台电脑中显示个人盘和班级文档库，删除或移动前先确认原件归属。|odsync unsync|library drive remoteitem|sync
+#teams
+team|teamsadmin|Teams 管理员|Teams Administrator|在组织层面管理 Teams 设置、策略、会议和团队相关功能。|服务管理角色不自动提供任意聊天内容读取权。治理、合规检索和团队成员访问有各自的授权。|管理员可以调整会议策略，查看某个私密聊天仍需核对适用的合法访问途径。|teamsadmin roles|teamowner meetingpolicy|badge
+team|teamowner|团队所有者|Team owner|负责团队设置与成员维护，在受允许的范围内管理频道及应用。|专用和共享频道各有成员范围，不能仅凭父团队所有者身份推断可阅读所有频道内容。|负责人能维护团队名单，但未加入某个专用频道时不能直接读取该频道文件。|teamrole privatech shared|groupowner privatechannel teammember|user
+team|teammember|团队成员|Team member|参与普通团队协作，可访问所属团队的标准频道。|可创建或操作哪些资源由团队设置和组织策略共同决定，专用和共享频道需要另看成员资格。|学生能打开课程团队的标准频道，教师专用频道保持独立。|teamrole privatech|mgroup channel privatechannel|users
+team|federatedchat|Teams 外部访问|External access · federation|允许符合组织策略的其他组织用户通过 Teams 联系、聊天或通话。|外部通信与来宾加入团队、B2B 直连加入共享频道相互独立。能发消息不说明能读取站点文件。|外校教师可参与聊天，却没有课程团队名单或共享库的访问权。|teamext directb2b|chat guest sharedchannel|globe
+team|teamsapp|Teams 应用|Teams app availability|组织可以管理应用是否可供特定用户使用，应用也可以安装在不同协作上下文中。|可用、已安装、已登录与获准读取具体资源是不同条件。检查组织应用管理、身份同意和资源授权。|老师能看到投票工具，工具仍需满足读取当前团队数据的权限要求。|teamsapps rsc|sp channel teamtab|blocks
+teamsapp|rsc|资源特定同意|Resource-specific consent · RSC|受支持的 Teams 应用可以在特定团队、聊天或会议上下文获得受限权限。|按权限类型核对谁可以同意、目标资源和组织策略。授予某个团队的能力不会自动覆盖所有团队。|签到工具只对安装且获批的团队处理对应资源。|rsc|apppermission selected teamowner|key
+channel|teamtab|频道选项卡|teamsTab|把应用、网站或文件入口固定在频道中，便于团队成员从同一位置打开。|能看到选项卡并不保证能访问它指向的报表、站点或第三方系统。|所有成员都能看到成绩报表选项卡，但只有已获授权的人能查看内容。|gteamtab teamsapps|teamsapp powerbi site|window
+team|chatroom|聊天会话|chat · oneOnOne / group / meeting|个人聊天、群聊和会议聊天具有不同参与者和上下文。|核对聊天成员、消息历史范围与应用权限。聊天中链接到的文件还有独立共享状态。|新成员加入群聊后，能看见哪些历史消息与能否访问旧文件需分开核实。|gchat gmsg|chat meeting teamsapp|users
+chatroom|chatmsg|聊天与频道消息|chatMessage|消息可以位于聊天或频道，包含正文、附件引用与提及等内容。|应用读取消息应核对对应接口、上下文和权限。获得消息中的文件链接并不代替文件授权。|记录机器人能收取某个频道的消息，文件服务仍要独立检查读取权限。|gmsg rsc|rsc channel chat|mail
+meeting|meetingpolicy|会议策略|Teams meeting policies|控制可用于会议的组织者和参与者功能，例如录制、听录和内容共享。|要区分适用于组织者的策略、适用于参与者的策略，以及具体会议中的选项。|组织者允许共享屏幕时，个别参会者仍可能受到自身策略限制。|teampolicy meetingrec|meetingrole teamsadmin|list
+meeting|meetingrole|会议角色|Organizer · Co-organizer · Presenter · Attendee|会议可分别指定组织者、共同组织者、演示者和与会者，分配不同会议控制能力。|组织策略与会议选项会限制可执行动作。会议角色不等同于团队所有者或文件编辑者。|嘉宾被设为演示者后可按设置分享内容，无需加入整个团队。|teamsroles|meetingpolicy teamowner|video
+meeting|recording|会议录制文件|Meeting recording · OneDrive / SharePoint|通常，非频道计划会议录制保存在组织者的 OneDrive，频道会议录制保存在相应 SharePoint 站点。|还要考虑通话、特殊账号、策略和回退位置等例外。能参加会议不代表一定能下载录制。|会议后找不到录像，先核对是否为频道会议，再检查录制原件和共享授权。|record meetingrec|onedrive site blockdownload|video
+sds|schoolobj|教育机构|educationSchool|教育目录可以用学校对象组织班级、教师和用户关系。|读取学校基础信息与访问教学班级、作业或个人成绩分属不同范围，应用须按实际接口授予权限。|教育应用显示可选学校名单时，无需因此获得学生提交内容。|gschool eduuser permref|educlass eduuser|school
+educlass|submission|学生提交|educationSubmission|记录某位学生或参与者的作业提交状态、提交材料和相关结果。|教师、学生和后台应用可以执行的动作不同。提交状态与材料本身的访问也要核实。|学生能查看自己的提交状态，不能由此浏览全班的作业文件。|gsubmission assignment|homework outcome eduuser|file
+educlass|outcome|评分与反馈|educationOutcome|作业提交可以关联分数、反馈或评分标准等不同结果。|区分教师正在处理的结果与已发布给学生的结果，核对调用身份与相应教育权限。|教师已录入反馈但未发布，学生端不一定能看到草稿。|goutcome gsubmission|submission homework|badge
+#m365
+mailbox|fullaccess|完全访问邮箱|Full Access|允许代理人打开目标邮箱并按权限管理内容。|完全访问本身不授予以该邮箱身份发送或代表该邮箱发送的能力，发送委派要单独核实。|秘书可以整理活动邮箱中的邮件，但不能仅凭此权限从该地址发信。|maildel mailshare|sendas behalf|mail
+mailbox|sendas|发送为|Send As|代理人发出的邮件可呈现为由目标邮箱或支持的组发送。|此权限只说明特定发送能力，不能代替打开目标邮箱的完全访问权限。|值班人员可从活动公共地址发通知，却未必可以翻阅该邮箱历史记录。|maildel|behalf fullaccess|mail
+mailbox|behalf|代表发送|Send on Behalf|收件人通常能看出代理人代表目标邮箱发送邮件。|与 Send As 的展示方式不同。代理人读取目标邮箱内容的能力还需另查。|助理代表项目负责人发送会议通知，收件人可以识别代理关系。|maildel|sendas fullaccess|mail
+mail|mailfolder|邮件文件夹|mailFolder|邮箱可通过文件夹组织收件箱、已发送邮件与自定义分类等内容。|文件夹级委派与整个邮箱访问并不相同。应用还需要适合调用模式和目标的邮件权限。|负责人只把项目归档文件夹分享给协作者。|gfolder permref|message mailapp|folder
+mailfolder|message|邮件对象|message|包含发件人、收件人、主题、正文和附件关系等信息。|读基本属性、读取正文、修改邮件和发送邮件是不同能力。只授发送范围并不等于可查询历史邮件。|日程助手仅发送提醒时，先判断是否真的需要读取用户邮箱。|gmessage permref|mailapp sendas|mail
+calendar|event|日历事件|event · Meeting / appointment|日历中的一项事件可以包含参加人、时间、地点或在线会议信息。|忙闲可见性、查看详细信息、编辑和代理能力需要分开。参加某个会议不表示已共享对方整份日历。|预约页面只显示空闲时间，具体会议主题继续保密。|gevent caldeleg|meeting roommail|calendar
+calendar|roommail|资源邮箱|Room / equipment mailbox|为会议室或设备维护日历，按策略处理预订请求，可设审批代理人。|能提交预约、能批准预约和管理资源邮箱是不同权限。资源可用性还受预订规则限制。|实验室设备预约超过开放时段，需要由授权人员按规则处理。|rooms|event mailbox|building
+planner|planobj|Planner 计划|plannerPlan|计划把一组任务组织到共同上下文中，可以关联受支持的容器，例如 Microsoft 365 组。|要核对计划所属容器、成员关系及具体接口权限。仅看到计划链接并不代表能打开它。|活动筹备组可以共同维护计划，组外人员不会因收到任务链接自动加入。|gplan planner|mgroup taskobj|list
+planobj|taskobj|Planner 任务|plannerTask|记录计划内的事项、负责人、期限和进度等信息。|任务被指派给某人不自动让所有相关文件都可访问，任务所在计划的其他成员也可能看到该任务。|设计负责人接到海报任务，还需有权打开文档库中的原始文件。|gtask gplan|driveitem todolist|check
+planner|todolist|待办清单|Microsoft To Do · todoTaskList|组织个人待办事项及其任务集合，也支持特定场景的共享清单。|个人清单、共享清单和团队计划的成员边界不同，Graph 调用还要看目标账号及所需任务权限。|个人清单里的复习提醒不会自动向课程团队公开。|gtodo permref|taskobj user|list
+onenote|notebook|笔记本对象|OneNote notebook|笔记本之下有分区、分区组和页面，内容可位于个人或团队的存储空间。|查看笔记本位置和共享主体。把某页链接发给他人不自动创建对整个笔记本的读取权限。|团队共同维护实验记录，个人反思笔记保存在另一个笔记本。|gnotebook notes|packagefile library|onenote
+m365|forms|Microsoft Forms|问卷与测验|用表单收集回答并整理统计结果。组织可管理外部填写、协作和结果共享等设置。|允许填写、共同编辑表单和查看回答是不同能力。分享前分别确认链接类型与接收对象。|活动报名表向公众开放填写，后台答卷仍只供组织者处理。|forms|sharing excelbook|list
+m365|bookings|Microsoft Bookings|预约服务 · bookingBusiness|预约业务可以组织服务、工作人员、客户及预约记录。|公开可用的预约入口与后台管理数据不是同一范围，应用访问还要核实对应 Graph 权限。|来访者选择辅导时段，后台工作人员按相应职责管理预约。|bookings permref|calendar roommail|calendar
+officefile|excelbook|Excel 工作簿|workbook · worksheets / tables / ranges|存储在受支持文档库中的工作簿可通过相应接口操作工作表、表格和单元格范围。|要同时核对文件权限与具体工作簿操作支持的授权类型。能读取文件不等同于能调用所有编辑接口。|统计助手在目标工作簿中读取获准的数据表，不需要浏览整个团队的文件。|excelbook permref|driveitem library graph|excel
+calendar|caldelegate|日历代理|Shared calendar · Delegate|日历所有者可以共享不同层次的日程信息，也可以指定代理人按授权范围处理会议。|查看忙闲、读取事件、编辑和代理是不同能力。还需核对私人日程的可见性与应用委托范围。|助理可以安排会议，但未获准查看标记为私人的事项内容。|caldeleg|event behalf|calendar
+#power
+environment|datasecurity|数据安全角色|Dataverse security role|安全角色将表上的操作权限与作用深度结合起来，用于控制业务数据。|共享应用、拥有环境制作权限和可以读取某条记录并不相同。还要看团队、业务部门与单独共享。|活动志愿者只能编辑自己负责的申请记录，负责人查看更大范围。|envrole dataverse|apps dataverse|shield
+environment|runonly|仅运行用户|Power Automate · run-only user|部分即时流可共享给只需要触发流程的人员，并指定使用哪种连接。|运行权限不等于编辑权限，实际数据操作还取决于连接使用的身份和流程设计。|成员点击审批按钮时，由预定连接创建审核项，成员无法改写整个流程。|flows|flows powerpolicy|sync
+fabric|fabricworkspace|分析工作区|Fabric workspace|用工作区组织报表、语义模型及其他分析项目，可向用户和组分配工作区角色。|Admin、Member、Contributor 与 Viewer 的管理和编辑能力不同，另外还存在单项共享与许可要求。|学生只查看报表时可评估是否使用 Viewer，发布与维护交给专门人员。|fabric rls|powerbi rls|powerbi
+fabric|onelake|OneLake|Fabric 统一逻辑数据湖|为 Fabric 组织提供统一的数据存储组织方式，并通过工作区与项目管理逻辑边界。|统一存储不意味着所有用户可读全部数据。应结合工作区、项目和相应数据访问权限判断。|两个项目使用同一组织的 OneLake，但各自的数据读取范围可以不同。|onelake fabric|fabricworkspace powerbi|database
+powerbi|semantic|语义模型|Semantic model · Build|模型定义报表可用的字段、度量值和数据关系。Build 支持基于模型创建新内容。|查看已有报表、基于模型构建新内容以及管理模型不是同一权限。还要核对行级安全性和工作区角色。|教师可以读既有统计看板，建立新分析时再考虑是否需要 Build。|pbimodel rls|fabricworkspace rls|powerbi
+power|powerpages|Power Pages|Web roles · table permissions|使用面向访问者的网站呈现业务内容，可通过联系人、Web 角色及表权限限制数据访问。|页面能否打开和底层记录能否读取要分别验证，尤其要核实匿名访问和表权限范围。|报名人登录后只查看与自己关联的申请，工作人员按职责查看负责的记录。|powerpages powerweb|dataverse datasecurity externalid|window
+power|studio|Copilot Studio|智能体身份验证与连接|构建能调用工具和连接器的智能体，可配置最终用户身份验证和各连接使用的凭据。|要识别何时代表用户、何时使用创建者提供的连接，分别核实发布范围与下游数据权限。|资料问答助手对全员可见，但调用业务系统时仍要确认实际连接身份。|studio studioauth|copilot agentidentity connector|spark

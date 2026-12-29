@@ -1,0 +1,2 @@
+* text=auto eol=lf
+src/marks/*.svg -text whitespace=cr-at-eol

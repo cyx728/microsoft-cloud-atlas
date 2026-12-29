@@ -1,0 +1,50 @@
+#govern|访问与治理|ca|governance|策略如何影响访问，谁负责审批
+ca|条件访问|Conditional Access|在完成第一因素验证后，根据主体、目标资源、网络、设备、风险等信号决定阻止、要求额外验证或施加会话限制。|启用且命中的策略共同生效。仅报告策略用于评估。受保护操作还需原有资源权限，身份验证通过不会扩大读写范围。|学生从新设备访问教学平台时要补做 MFA。即使通过验证，也只能打开自己有权访问的作业。|ca mfa|user device risk mfa compliance sp|shield
+directoryrole|Entra 目录角色|Directory RBAC|角色定义说明可执行的目录操作，角色分配把这些操作授给某个主体，并限定在租户、管理单元或受支持对象上。|用户管理员、应用程序管理员和特权角色管理员职责不同。自定义角色还受支持的操作和许可限制。|给教务处账户分配指定管理单元的用户管理权，范围外的班级成员不能由此被管理。|rbac roles|au rolegrp owner pim azrbac globaladmin|badge
+globaladmin|全局管理员|Global Administrator|能管理广泛的 Entra 和 Microsoft 365 设置、分配许多管理角色。属于高影响力目录身份。|默认不会直接成为每个 Azure 订阅的所有者。显式提升后可在根作用域获得用户访问管理员能力。SharePoint 内容访问也有单独规则。|排查某人能否读取存储内容时，要看实际有效的数据授权，不能只看管理员头衔。|compare elevate spadmin|directoryrole azrbac siteadmin storage|shield
+mfa|多重身份验证|MFA · Authentication strength|通过多个不同类别的因素验证身份。认证强度可以进一步规定允许的方法组合。|认证方法策略定义可用方法，条件访问可要求特定认证强度。完成一次验证会满足部分策略，具体资源仍执行授权。|当系统要求防钓鱼的认证强度时，普通短信验证码可能无法满足要求。|mfa auth ca|ca user authmethod risk|lock
+authmethod|身份验证方法|Passkeys · Authenticator|密码、通行密钥、身份验证器、证书等方法可用于不同的登录或恢复场景。|组织按人群启用身份验证方法，并可对高风险操作施加更严格要求。配置过某方法不代表所有应用都会要求它。|学生用通行密钥完成登录后，依然需要获准进入对应班级。|auth mfa|mfa ca user|key
+risk|标识保护|Identity Protection|评估用户风险和单次登录风险，给管理员提供调查信号，并可被条件访问采用。|用户风险指账户可能受影响，登录风险指一次认证可能异常。风险级别本身不等于处理结果。|策略可以要求高风险登录完成更强验证，也可以直接阻止。功能与报告深度受许可证限制。|risk ca|ca mfa signin|shield
+pim|特权标识管理|PIM|把可激活的资格、当前激活的角色、长期有效的分配和到期时间分开管理。|激活可能需要审批、MFA、理由和时间限制。具备资格但未激活时，该项分配通常不提供角色能力。|值班管理员仅在维护窗口临时激活资源组角色。其他独立的永久分配仍各自生效。|pim|directoryrole rolegrp azrbac review mfa|clock
+catalog|资源目录|Catalog|权利管理把相关的组、应用和 SharePoint 站点登记进目录，交给相应的目录负责人维护。|目录所有者、访问包管理员和资源所有者职责不同。能编排资源不等于能使用其中所有业务数据。|校学生会可以把活动团队和作品站点纳入同一资源目录，在其中建立不同的访问包。|package pkgroles|package mgroup site sp|boxes
+package|访问包|Access package|把组成员关系、企业应用角色、站点角色等打包，定义申请者、审批流程、有效期限和评审规则。|授权由具体的资源角色兑现。到期时应检查由访问包带来的分配是否回收，并另查其他直接权限。|给电影节评委设置两周有效的访问包，包含评审组成员、打分应用角色和作品库对应的站点读取角色。|package pkgroles|catalog review approle site mgroup|box
+review|访问评审|Access review|定期复核组成员、应用访问、角色或访问包分配是否还必要。|评审决定如何生效由计划配置决定。还需要检查结果是否已应用，以及是否存在其他授权来源。|社团换届后复核旧成员。移出组之后，独立授予的文件编辑权仍需另查。|review|package group pim directshare|check
+lifecycle|生命周期工作流|Joiner · Mover · Leaver|根据用户生命周期事件编排入学、调动、毕业等阶段的账户任务。|要有准确触发属性、范围、计划和受支持的任务。不能假设停用目录账号会同步删除所有外部应用权限。|毕业时核对账户状态、组关系、下游应用预配和资料交接。|life scim|user group scim retention|sync
+signin|登录日志|Sign-in logs|记录用户交互登录、非交互登录、服务主体和托管身份的登录活动，可用于查看资源、客户端与策略结果。|日志权限和保留期有要求。登录成功只说明该次身份流程，文件实际访问还需看工作负载记录。|用户能登录却打不开文档，先核对对应登录的资源和条件访问结果，再看文档共享。|logs ca|audit ca sp access|list
+audit|目录审核日志|Audit logs|记录目录内的更改活动，例如更新组成员、修改应用、授予角色和同意权限。|查阅者需要相应的日志权限。目录操作、Azure 活动日志、工作负载访问事件的覆盖范围各不相同。|追溯谁改变了应用配置看目录审核。要知道一次登录为什么失败，先看登录日志。|audit logs|signin monitor directoryrole grant|list
+privateaccess|全局安全访问|Global Secure Access|Entra Internet Access 和 Private Access 为外部网络流量与私有应用提供基于身份的访问控制。|流量转发、网络策略、连接器与目标应用授权相互独立。功能受部署方式和许可证影响。|访问内部业务系统时，网络通路打开后，还要在该业务系统中拥有相应角色。|private|ca proxy vnet device|private
+verified|可验证凭据|Verified ID|发行方可以向持有人发放可验证的属性证明，持有人向验证方出示必要的证明。|验证方核实声明的来源与有效性，再按业务规则决定能否使用服务。|出示学校签发的在读证明可以作为资格材料，无法自动替代教学平台里的组成员资格。|verified|user tenant guest|verified
+#azure|Microsoft Azure|azure|azure|从订阅和资源组到每个资源的具体权限
+azure|Microsoft Azure|云基础设施与应用服务|组织通过订阅使用计算、网络、存储、数据库和 AI 等云资源。订阅信任 Entra 目录中的身份。|资源层次从管理组、订阅、资源组到具体资源。主体在作用域上获得 Azure 角色，部分服务还有独立的数据权限。|只持有 Microsoft 365 教育许可证也可以登录 Azure 门户。订阅列表可能为空，应按当前目录和账号可见范围解读。|subs arm compare|tenant mg subscription rg resource azrbac arm|azure
+mg|管理组|Management group|在订阅之上组织管理层级，用于跨订阅分配 Azure Policy 和角色。顶层为该目录的根管理组。|上级作用域上的角色与治理规则可向下作用。管理组不保存虚拟机或文档，它组织的是管理范围。|对教学环境管理组设置允许的区域，可约束该分支下多个订阅的资源部署。|mg azscope|tenant subscription policy azrbac|tree
+subscription|Azure 订阅|Subscription|Azure 资源管理、配额和计费的重要范围。一个订阅在同一时间信任一个 Entra 租户，一个租户可以对应多个订阅。|可见订阅取决于目录、角色和筛选设置。计费身份、Azure Owner 和 Microsoft 365 订阅管理员要分别核对。|某用户看到 0 个订阅，可能是没有该账号可见的授权。这一结果不能用于推断全组织订阅总数。|subs cloud billing|azure mg rg billing azrbac license|ticket
+rg|资源组|Resource group|归类具有共同生命周期的 Azure 资源。归入资源组的资源同一时间属于一个资源组，组内资源可以分布在不同区域。|组上的角色默认向下继承。资源组标签不会默认复制到子资源。资源组和目录中的用户组含义不同。|把活动网站、数据库和监控资源放进同一个资源组，给运维人员这个范围的读取权。|arm azscope|subscription resource azrbac lock policy|boxes
+resource|资源实例|Resource ID|资源由提供程序、类型、名称与作用域标识。例如 Microsoft.Storage/storageAccounts 表示存储账户。部分资源还有子资源。|访问控制既可在当前资源范围生效，也可能从祖先范围继承。服务数据操作还可能细分到容器、数据库或机密。|一台虚拟机、一个虚拟网络和一个存储账户是三个资源，彼此可以连接，却不共享全部授权。|arm azscope|rg provider storage vm vnet vault|box
+provider|资源提供程序|Resource provider|Microsoft.Compute、Microsoft.Network 等命名空间定义可管理的资源类型与操作。|订阅中提供程序的注册状态、区域支持和配额影响能否部署。资源操作本身还需要对应权限。|拥有创建某种资源的角色也可能因区域、策略或配额限制而无法创建。|arm|resource arm policy subscription|blocks
+arm|资源管理器|Azure Resource Manager|管理门户、CLI 和 SDK 常通过管理接口创建、修改、查询或删除 Azure 资源。|控制面由 Azure 管理接口授权。虚拟机中的操作系统、数据库和对象存储可以分别执行自己的数据访问检查。|能查看存储账户配置的管理请求，与下载 Blob 的数据请求由不同资源端判断。|arm azdef|azure graph azrbac provider arg|layers
+azrbac|Azure RBAC|主体 × 角色 × 范围|把用户、组、服务主体或托管身份与角色定义和作用域绑定，部分角色分配还能附加条件。|合适范围的允许通常累加，适用的拒绝优先。NotActions 从单个角色中扣除操作，其他角色仍可能给出该权限。|对资源组有 Reader、对某个容器有 Storage Blob Data Reader 时，可以浏览资源组配置并读取那个容器的数据。|azrole azdef azscope|directoryrole roledef deny condition subscription rg managed|shield
+roledef|角色定义|Actions · DataActions|管理操作使用 Actions 和 NotActions，数据操作使用 DataActions 和 NotDataActions。角色分配决定定义在什么范围内生效。|Owner 能管理资源并分配访问，Contributor 通常不能分配角色，Reader 主要查看控制面。三者都不能仅凭名称推断数据面访问。|用 Entra 登录后读取 Blob 要检查具体数据权限。通过密钥等途径访问是另一个授权问题。|azdef azbuilt blob|azrbac reader contributor azowner blob|badge
+reader|读取者|Azure Reader|允许查看匹配范围内的 Azure 控制面资源配置。|默认不提供通用的数据读取、修改或角色分配权。监控或业务数据由具体接口判断。|可以看到存储账户所在区域，却未必能下载其中的作业文件。|azbuilt azdef|azrbac roledef blob|eye
+contributor|参与者|Azure Contributor|在授权范围内通常可以创建和管理资源。|内置 Contributor 排除了常规的角色分配写入等操作。对资源配置拥有广泛权力仍可能间接影响数据安全。|有权部署 Web 应用，与有权为它分配另一个资源上的角色是两次独立检查。|azbuilt azdef|azrbac azowner webapp|edit
+azowner|所有者|Azure Owner|在对应 Azure 作用域管理资源和访问分配。|Owner 在管理面权限很广，但直接使用 Entra 身份读取 Blob 或保管库秘密时仍需相应数据权限。|订阅 Owner 的管理权限可以向下覆盖资源组，不会因此获得其他订阅的访问权。|azbuilt blob kv|azrbac roledef globaladmin vault|key
+condition|基于属性的条件|Azure ABAC|给受支持的角色分配附加条件，用请求、资源、环境或主体属性细化适用操作。|条件只约束附着它的角色分配。另一条无此条件的有效分配可能仍允许同一操作。|给存储数据角色限制对象属性后，继续检查是否还有更宽的独立数据角色。|azcondition|azrbac roledef blob|filter
+deny|拒绝分配|Deny assignment|由 Azure 管理的拒绝规则可以阻止某些主体在一定范围内执行指定操作。|适用的显式拒绝优先于角色允许。它与角色定义中的排除项、资源锁和策略拒绝来自不同机制。|排查角色看似足够却无法操作时，同时确认拒绝分配、条件、资源锁和策略。|azdeny azdef|azrbac policy lock|lock
+policy|Azure Policy|资源治理|审核、限制、补充或修复资源配置，可把多个策略定义组合成计划并分配给特定作用域。|策略管控资源是否符合组织要求。即使角色允许创建，Deny 效果仍可使不合规的资源请求失败。|只允许指定区域部署时，参与者也不能在受限区域创建虚拟机。|policy|mg rg resource lock|shield
+lock|资源锁|CanNotDelete · ReadOnly|资源锁对管理面增加防误删或只读约束。子资源可以继承上级的锁。|锁不直接保护数据平面。某些看似读取的管理操作使用 POST，也可能受只读锁影响。|锁住存储账户可防止管理面删除该账户。防止容器内对象被删除还应另设数据保护。|lock|rg policy deny storage|lock
+billing|成本与计费|Billing · Cost Management|预算、账单和成本分析可涉及计费账户、计费配置文件、发票科目或 Azure 资源范围。|角色结构与购买协议有关。能看发票和能部署资源是不同授权。预算提醒本身也不保证资源自动停用。|财务人员可核对账单，无需授予其所有生产资源的管理能力。|billing|subscription mg azrbac|ticket
+#workloads|Azure 资源类型|resource|server|计算、存储、网络、数据库与数据面
+storage|存储账户|Storage account|可以提供 Blob、文件共享、队列和表等服务。不同服务使用各自的数据接口和授权机制。|管理存储账户配置、使用 Entra 读取数据以及通过其他受支持的授权方式访问，要分开评估。|为校刊网站公开静态内容时，不能据此推断同账户中的私有容器也允许匿名访问。|store blob|resource blob azrbac endpoint|database
+blob|对象与容器|Blob Storage|存储账户下划分容器，容器里保存对象。可在受支持范围分配 Blob 数据角色。|Storage Blob Data Reader 提供读取能力，Data Contributor 还可写入和删除。网络限制和适用的条件仍要满足。|网站的托管身份只需读取海报容器，可以把数据角色限定在该容器。|blob azcondition|storage managed roledef endpoint|box
+vault|密钥保管库|Azure Key Vault|集中存放密钥、机密和证书。保管库资源本身和其中的敏感对象采用不同的授权层。|先确认使用 Azure RBAC 还是旧访问策略。RBAC 模式下普通管理读取、机密元数据和机密值读取能力要分开。|Key Vault Reader 可以查看元数据，读取机密内容要看 Secrets User 等数据角色。|kv|resource managed azrbac endpoint|lock
+vm|虚拟机|Virtual Machines|可独立配置操作系统、磁盘和网络接口的计算实例。|管理虚拟机的 Azure 角色通常不直接提供操作系统登录。在支持 Entra 登录的环境中，还要满足相应登录角色与系统配置。|有权重启主机的运维人员不一定能以管理员身份进入主机。|vm azbuilt|rg vnet managed storage|monitor
+webapp|Web 应用|App Service|托管应用和 API，支持内置身份验证，也可由应用代码验证并授权。|部署和配置权限用于维护服务，用户访问由身份验证和业务逻辑决定。服务还可用托管身份连接数据库。|学生登录报名网站、程序读取数据库、维护者部署新版本，是三种不同的主体和授权。|appservice midentity|registration managed sql functions|window
+functions|函数应用|Azure Functions|由 HTTP、时间表、消息或其他事件触发的计算服务。|调用函数所需的入口授权、修改函数配置和函数对下游资源的权限分别控制。|定时生成报名统计可使用受限的工作负载身份，无需长期使用某位老师的个人会话。|functions midentity|webapp managed storage|code
+aks|容器与集群|Azure Kubernetes Service|集群管理、工作负载运行和 Kubernetes API 访问涉及不同的身份与作用域。|获取集群连接信息、对命名空间操作、工作负载使用云服务要分别授权。集群可配置不同授权模式。|允许读取特定命名空间的部署，不必由此授予整个订阅的管理权。|aks|managed federation vnet azrbac|boxes
+sql|关系数据库|Azure SQL|逻辑服务器与数据库承载关系数据，可配置 Microsoft Entra 身份进行连接。|维护 Azure 数据库资源的角色与数据库内用户、角色、架构、表和行权限分开。|活动应用可获指定表的查询权，仍无法修改服务器级网络配置。|sql|managed webapp endpoint azrbac|database
+cosmos|分布式数据库|Azure Cosmos DB|以账户、数据库、容器和项目组织数据，具体能力与 API 类型有关。|以 NoSQL 为例，原生数据角色和 Azure 资源管理角色分别控制查询项目和管理账户。|某服务可获特定容器的数据读取角色，无需得到整个账户的管理权。|cosmos|managed sql azrbac|database
+vnet|虚拟网络|Virtual Network|以地址空间、子网、路由和网络安全规则组织 Azure 内的通信。|网络连通性和身份授权各自生效。允许数据包到达服务不意味着获得读写权限。|从校外无法访问某数据库时，除了权限还应检查网络路径、名称解析与防火墙规则。|vnet endpoint|endpoint vm aks privateaccess|network
+endpoint|专用终结点|Private Endpoint|使用虚拟网络中的私有地址连接支持 Private Link 的服务。|需要正确的连接审批、路由和 DNS 配置。启用专用终结点不保证公共访问自动关闭，服务身份验证依然有效。|同一账号在不同网络访问存储结果不同，可能是网络路径不同。|endpoint|vnet storage sql vault|link
+monitor|监视与日志|Azure Monitor|收集指标、日志和跟踪，可使用 Log Analytics 工作区或 Application Insights。|可见范围与角色、工作区权限模型和查询上下文有关。应用日志和目录登录日志有不同来源。|排查服务中断时，将失败的请求时间与相关资源活动关联，避免把所有错误都归因于用户登录。|monitor|resource signin sentinel webapp|activity
+arg|资源清单查询|Azure Resource Graph|跨资源组或订阅查询 Azure 资源元数据，用于清点类型、标签和所在区域。|查询受可访问的订阅和资源范围限制。它与 Microsoft Graph 是不同的服务。|一份资源查询结果仅代表调用者能看到并且查询服务支持的资源。|arg|arm subscription graph resource|search
+foundry|Microsoft Foundry|项目与模型|项目、模型部署和连接的存储或搜索资源可以分别配置身份及权限。|项目管理、模型调用和下游数据访问要分别核对。不同项目类型与部署模式的角色可能不同。|开发者能进入一个 AI 项目，项目身份还需获得连接的数据源权限。|foundry|managed azure storage azrbac|spark
+devops|Azure DevOps|组织 · 项目 · 存储库|以组织、项目、团队、代码库和管道组织研发工作。可以连接到 Entra 租户使用组织身份。|访问级别、用户组与对象权限决定研发工具操作。部署到 Azure 还要看服务连接所用身份及其授权。|能够编辑项目任务的成员未必可以运行部署管道。|devops|group federation azure|code

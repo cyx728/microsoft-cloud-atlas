@@ -1,0 +1,152 @@
+cloud|租户、订阅、账户和许可|microsoft-365/enterprise/subscriptions-licenses-accounts-and-tenants-for-microsoft-cloud-offerings?view=o365-worldwide
+org|组织资源与已验证域|graph/api/resources/organization?view=graph-rest-1.0
+subs|Azure 订阅和目录的信任关系|entra/fundamentals/how-subscriptions-associated-directory
+entra|Microsoft Entra ID 简介|entra/fundamentals/whatis
+default|成员与来宾的默认权限|entra/fundamentals/users-default-permissions
+domain|自定义域名|entra/fundamentals/add-custom-domain
+external|外部用户的类型和属性|entra/external-id/user-properties
+cross|跨租户访问设置|entra/external-id/cross-tenant-access-overview
+b2b|B2B 协作|entra/external-id/what-is-b2b
+groups|组及其资源访问方式|entra/fundamentals/concept-learn-about-groups
+groupcompare|Microsoft 365 组类型对照|microsoft-365/admin/create-groups/compare-groups?view=o365-worldwide
+dyn|动态成员资格规则|entra/identity/users/groups-dynamic-membership
+rolegrp|可分配目录角色的组|entra/identity/role-based-access-control/groups-concept
+au|管理单元|entra/identity/role-based-access-control/administrative-units
+device|设备标识的类型|entra/identity/devices/overview
+hybrid|混合标识|entra/identity/hybrid/whatis-hybrid-identity
+licenses|基于组的许可|entra/fundamentals/concept-group-based-licensing
+orgapi|查询组织的权限要求|graph/api/organization-list?view=graph-rest-1.0
+me|用户对象与日常关系|graph/api/resources/user?view=graph-rest-1.0
+membership|直接成员关系|graph/api/user-list-memberof?view=graph-rest-1.0
+transitive|传递成员关系|graph/api/user-list-transitivememberof?view=graph-rest-1.0
+app|应用对象与服务主体|entra/identity-platform/app-objects-and-service-principals
+appapi|application 对象属性|graph/api/resources/application?view=graph-rest-1.0
+spapi|servicePrincipal 对象和关系|graph/api/resources/serviceprincipal?view=graph-rest-1.0
+spfilter|查看企业应用与筛选器|entra/identity/enterprise-apps/view-applications-portal
+tenantapp|单租户和多租户应用|entra/identity-platform/single-and-multi-tenant-apps
+redirect|重定向 URI 限制|entra/identity-platform/reply-url
+permissions|权限和同意的概念|entra/identity-platform/permissions-consent-overview
+req|静态请求的权限清单|graph/api/resources/requiredresourceaccess?view=graph-rest-1.0
+delegated|委托授权记录|graph/api/resources/oauth2permissiongrant?view=graph-rest-1.0
+assign|应用角色分配记录|graph/api/resources/approleassignment?view=graph-rest-1.0
+approle|定义与使用应用角色|entra/identity-platform/howto-add-app-roles-in-apps
+assignuser|将用户或组分配给应用|entra/identity/enterprise-apps/assign-user-or-group-access-portal
+required|需要用户分配及其例外|entra/identity-platform/howto-restrict-your-app-to-a-set-of-users
+myapps|我的应用与入口可见性|entra/identity/enterprise-apps/what-is-access-management
+adminconsent|组织范围的管理员同意|entra/identity/enterprise-apps/grant-admin-consent
+consent|用户同意策略|entra/identity/enterprise-apps/user-admin-consent-overview
+expose|公开受保护的 Web API|entra/identity-platform/quickstart-configure-app-expose-web-apis
+code|授权码流和 PKCE|entra/identity-platform/v2-oauth2-auth-code-flow
+obo|代理用户流 OBO|entra/identity-platform/v2-oauth2-on-behalf-of-flow
+client|客户端凭据流|entra/identity-platform/v2-oauth2-client-creds-grant-flow
+oidc|OpenID Connect|entra/identity-platform/v2-protocols-oidc
+scope|OAuth 作用域和 .default|entra/identity-platform/scopes-oidc
+idt|ID 令牌|entra/identity-platform/id-tokens
+at|访问令牌|entra/identity-platform/access-tokens
+claims|访问令牌声明参考|entra/identity-platform/access-token-claims-reference
+validate|校验令牌声明|entra/identity-platform/claims-validation
+refresh|刷新令牌|entra/identity-platform/refresh-tokens
+midentity|Azure 资源托管身份|entra/identity/managed-identities-azure-resources/overview
+federate|工作负载身份联合|entra/workload-id/workload-identity-federation
+cert|管理应用凭据|entra/identity-platform/how-to-add-credentials
+sso|单点登录|entra/identity/enterprise-apps/what-is-single-sign-on
+scim|自动预配用户和组|entra/identity/app-provisioning/user-provisioning
+proxy|应用程序代理|entra/identity/app-proxy/overview-what-is-app-proxy
+logs|登录日志|entra/identity/monitoring-health/concept-sign-ins
+audit|目录审核日志|entra/identity/monitoring-health/concept-audit-logs
+roles|Microsoft Entra 内置角色参考|entra/identity/role-based-access-control/permissions-reference
+rbac|目录角色、主体与作用域|entra/identity/role-based-access-control/custom-overview
+ca|条件访问的信号与决策|entra/identity/conditional-access/overview
+mfa|多重身份验证|entra/identity/authentication/concept-mfa-howitworks
+auth|支持的身份验证方法|entra/identity/authentication/concept-authentication-methods
+risk|标识保护与风险|entra/id-protection/overview-identity-protection
+pim|特权标识管理|entra/id-governance/privileged-identity-management/pim-configure
+package|权利管理、目录与访问包|entra/id-governance/entitlement-management-overview
+pkgroles|访问包中的资源角色|entra/id-governance/entitlement-management-access-package-resources
+review|访问评审|entra/id-governance/access-reviews-overview
+life|生命周期工作流|entra/id-governance/what-are-lifecycle-workflows
+private|全局安全访问|entra/global-secure-access/overview-what-is-global-secure-access
+verified|可验证凭据|entra/verified-id/decentralized-identifier-overview
+graph|Microsoft Graph 概览|graph/overview
+permref|Microsoft Graph 权限参考|graph/permissions-reference
+graphbase|Graph 权限与访问场景|graph/permissions-overview
+selected|对站点、列表和文件的精选权限|graph/permissions-selected-overview
+arm|Azure Resource Manager|azure/azure-resource-manager/management/overview
+azscope|Azure RBAC 作用域|azure/role-based-access-control/scope-overview
+azrole|Azure RBAC 求值流程|azure/role-based-access-control/overview
+azdef|控制面与数据面操作|azure/role-based-access-control/role-definitions
+azbuilt|Azure 内置角色|azure/role-based-access-control/built-in-roles
+compare|Azure 角色和目录角色的边界|azure/role-based-access-control/rbac-and-directory-admin-roles
+elevate|全局管理员提升 Azure 访问权限|azure/role-based-access-control/elevate-access-global-admin
+azcondition|角色分配条件|azure/role-based-access-control/conditions-overview
+azdeny|拒绝分配|azure/role-based-access-control/deny-assignments
+mg|管理组|azure/governance/management-groups/overview
+policy|Azure Policy|azure/governance/policy/overview
+lock|资源锁的限制|azure/azure-resource-manager/management/lock-resources
+billing|成本管理及计费|azure/cost-management-billing/cost-management-billing-overview
+blob|使用 Entra 身份访问 Blob|azure/storage/blobs/authorize-access-azure-active-directory
+store|Azure 存储选择与授权|azure/storage/common/storage-introduction
+kv|Key Vault 权限模型|azure/key-vault/general/rbac-guide
+vm|虚拟机登录和授权|azure/virtual-machines/linux/login-using-aad
+appservice|应用服务内置身份验证|azure/app-service/overview-authentication-authorization
+functions|Azure Functions|azure/azure-functions/functions-overview
+aks|AKS 身份与授权|azure/aks/concepts-identity
+sql|Azure SQL 的 Entra 身份验证|azure/azure-sql/database/authentication-aad-overview
+cosmos|Cosmos DB 授权|azure/cosmos-db/nosql/security/reference-data-plane-roles
+vnet|虚拟网络|azure/virtual-network/virtual-networks-overview
+endpoint|专用终结点|azure/private-link/private-endpoint-overview
+monitor|Azure Monitor|azure/azure-monitor/fundamentals/overview
+arg|Azure Resource Graph|azure/governance/resource-graph/overview
+foundry|Microsoft Foundry 的访问控制|azure/foundry/concepts/rbac-foundry
+devops|Azure DevOps 权限|azure/devops/organizations/security/about-permissions?view=azure-devops
+teamfiles|Teams 和 SharePoint 的站点关系|sharepoint/teams-connected-sites
+chat|Teams 文件的实际存储位置|https://support.microsoft.com/en-gb/teams/files/file-storage-in-microsoft-teams
+record|Teams 录制文件的位置|microsoftteams/tmr-meeting-recording-change
+teamrole|Teams 团队所有者和成员|microsoftteams/assign-roles-permissions
+shared|共享频道与外部人员|microsoftteams/shared-channels
+privatech|专用频道|microsoftteams/private-channels
+join|加入的团队和共享频道限制|graph/api/user-list-joinedteams?view=graph-rest-1.0
+spmodern|现代站点共享与权限|sharepoint/modern-experience-sharing-permissions
+splevel|SharePoint 权限级别和继承|sharepoint/understanding-permission-levels
+splink|共享链接类型|sharepoint/shareable-links-anyone-specific-people-organization
+spexternal|外部共享上限|sharepoint/turn-external-sharing-on-or-off
+spadmin|SharePoint 管理员角色|sharepoint/sharepoint-admin-role
+sphub|中心站点设计|sharepoint/planning-hub-sites
+drive|OneDrive 和文档库的 drive 对象|graph/api/resources/drive?view=graph-rest-1.0
+driveitem|文件和文件夹对象|graph/api/resources/driveitem?view=graph-rest-1.0
+driveperm|文件的共享权限可见范围|graph/api/driveitem-list-permissions?view=graph-rest-1.0
+permitem|共享权限和继承字段限制|graph/api/resources/permission?view=graph-rest-1.0
+onedel|OneDrive 删除与保留|sharepoint/retention-and-deletion
+list|列表与文档库|graph/api/resources/list?view=graph-rest-1.0
+mail|Exchange Online 权限|exchange/permissions-exo/permissions-exo
+maildel|邮箱代理与发送权限|exchange/recipients-in-exchange-online/manage-permissions-for-recipients
+mailapp|Exchange 应用 RBAC|exchange/permissions-exo/application-rbac
+mailshare|共享邮箱|microsoft-365/admin/email/about-shared-mailboxes?view=o365-worldwide
+planner|Planner 计划与任务|graph/api/resources/planner-overview?view=graph-rest-1.0
+notes|OneNote API|graph/api/resources/onenote?view=graph-rest-1.0
+loop|Loop 存储、生命周期与合规|microsoft-365/loop/loop-compliance-summary?view=o365-worldwide
+copilot|Microsoft 365 Copilot 与组织数据|copilot/plan/microsoft-365-copilot-privacy
+sds|School Data Sync|schooldatasync/school-data-sync-overview
+edu|教育班级与组|graph/api/resources/educationclass?view=graph-rest-1.0
+eduuser|教育账户对象|graph/api/resources/educationuser?view=graph-rest-1.0
+assignment|作业对象|graph/api/resources/educationassignment?view=graph-rest-1.0
+power|Power Platform 环境|power-platform/admin/environments-overview
+dataverse|Dataverse 安全模型|power-platform/admin/database-security
+envrole|Dataverse 安全角色与特权|power-platform/admin/security-roles-privileges
+dpolicy|Power Platform 数据策略|power-platform/admin/wp-data-loss-prevention
+powerapps|共享画布应用|power-apps/maker/canvas-apps/share-app
+flows|共享云端流与仅运行权限|power-automate/create-team-flows
+fabric|Fabric 工作区角色|fabric/fundamentals/roles-workspaces
+rls|Power BI 行级安全性|fabric/security/service-admin-row-level-security
+intune|Intune 管理角色与范围|intune/fundamentals/role-based-access-control/overview
+compliance|设备合规性策略|intune/device-security/compliance/create-policy
+defender|Defender XDR 统一 RBAC|defender-xdr/create-custom-rbac-roles
+purview|Purview 权限与角色组|purview/purview-permissions
+label|敏感度标签|purview/sensitivity-labels
+dlp|数据丢失防护|purview/dlp-learn-about-dlp
+retention|保留和删除策略|purview/retention
+ediscovery|电子数据展示|purview/ediscovery
+sentinel|Microsoft Sentinel 角色|azure/sentinel/roles
+azicons|Azure 架构图标|azure/architecture/icons/
+enticons|Microsoft Entra 架构图标|entra/architecture/architecture-icons
+officeicons|Microsoft 365 架构图与图标|previous-versions/microsoft-365/solutions/architecture-icons-templates

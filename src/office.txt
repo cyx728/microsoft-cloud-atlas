@@ -1,0 +1,48 @@
+#m365|Microsoft 365|m365|office|协作服务、邮件与教育资源
+m365|Microsoft 365|生产力与协作|工作和学校版本通过组织租户管理账户及产品许可，连接 Exchange Online、Teams、SharePoint 和 OneDrive 等服务。|Microsoft 365 管理角色、服务许可、组成员资格和内容共享分别发挥作用。业务内容由各工作负载保存与授权。|创建一个班级团队会涉及组成员、SharePoint 文件和邮箱相关协作资源，无需先给每位学生分配 Azure 订阅。|cloud teamfiles groupcompare|entra license mgroup team site onedrive mail|office
+mail|Exchange Online|邮箱与日历|组织邮箱、共享邮箱、邮件组、资源邮箱和日历都与收件人对象及邮件服务相关。Outlook 是常用客户端。| Exchange 管理员角色组决定管理操作。读取邮箱、以该邮箱名义发送、代为发送和读取日历是分开的授权。|学校给活动运营人员开通共享邮箱的 Full Access 后，如需以活动地址发信，仍要另看发送授权。|mail maildel|m365 mailbox mailrole calendar mailapp distgroup|outlook
+mailbox|共享邮箱|Shared mailbox|供多个获授权成员处理同一地址的消息。一般用各自的工作账号委派访问。|Full Access 可打开和管理邮箱内容，Send As 显示为该邮箱发信，Send on Behalf 显示代理人代发。仅有发送授权不代表可阅读内容。|只处理来信与代表组织发信是两项不同职责。离岗时分别核对每项委派。|mailshare maildel|mail calendar group|mail
+mailrole|Exchange 角色组|Exchange RBAC|通过管理角色、角色组和管理范围，把部分收件人或邮件组织的管理能力授给工作人员。|管理邮件流和读取某个收件箱是不同的授权路径。角色组的作用域要结合实际命令与收件人范围。|负责创建共享邮箱的人员并不会因此自动得到该邮箱的所有邮件。|mail maildel|mail directoryrole mailbox|badge
+mailapp|邮箱应用授权|Application RBAC|Exchange 支持给服务主体授予应用角色，并可按管理范围限制能够操作的邮箱。|Exchange 应用 RBAC 与已授予的 Entra 组织级应用权限可能累加。要实现窄范围，必须检查所有独立授权。|把应用限制到活动邮箱后，仍需确认是否另有全组织 Mail.Read 等更宽的独立授权。|mailapp permref|mail apppermission assignment sp|shield
+calendar|日历与会议室|Calendar · Resource mailbox|个人、组和会议室可有各自的日历。可用时间、详细事件和委派编辑是不同信息层。|共享日历时可限制只显示忙闲或更多详情。Graph 的 Calendars 权限、共享关系和资源预订规则都会影响操作。|能找出会议室的空档，并不代表可以修改别人的预约。|maildel permref|mail team meeting|calendar
+distgroup|通讯组与邮件安全组|Distribution groups|通讯组负责邮件分发。启用邮件的安全组还能在支持的场景中用于资源授权。|通讯组地址不等同于协作工作区。能向该地址发送邮件不代表具备成员的数据权限。|发给全校师生的通知列表与一起编辑文件的项目组，通常要分别管理。|groupcompare|securitygroup mgroup mail|mail
+planner|Planner 与 To Do|任务与计划|Planner 计划可由组或其他受支持容器承载，包含任务和存储桶。个人待办与共享计划的边界不同。|检查计划所属容器和成员资格。任务引用的附件仍遵循底层文件的权限。|负责某个海报任务的同学，打开附件时还需要对应文件的访问权。|planner|mgroup team driveitem|check
+onenote|OneNote|笔记本与分区|笔记本、分区、页构成笔记层级。组织笔记常保存在 OneDrive 或 SharePoint。|个人、团队、班级笔记本的共享方式不同。应核实笔记本存储位置、共享状态与教学场景限制。|在 Teams 标签页看到笔记本，仍要检查笔记本本身的授权。|notes drive|onedrive site team|onenote
+loop|Loop|工作区与组件|可在聊天、文档与工作区中共同编辑组件。根据创建入口，内容可能存放在 OneDrive、SharePoint 或 SharePoint Embedded。|检查组件存储位置、工作区成员与共享范围。不能仅凭看到承载消息判断组件可读。|同一组件嵌入多个位置，协作者看到的是共享内容。|loop|team onedrive site|sync
+officefile|Word、Excel 与 PowerPoint|Office for the web|在线编辑器打开存储在团队站点或个人工作盘中的文件，支持在授权范围内共同编辑。|应用许可、文件访问、锁定状态、保护标签与下载限制共同影响编辑方式。|给同学 Excel 文件的查看链接后，如果对方本来就有站点编辑权，只读链接不会自动撤回这份权力。|cloud splink label|driveitem onedrive library label|excel
+copilot|Microsoft 365 Copilot|组织数据与 AI|在支持的场景中根据用户能访问的工作数据提供回答。可涉及 Graph、搜索、会议与文件。|仍须满足产品许可、内容访问和适用策略。开启功能前应核对过宽共享、旧组成员和敏感信息保护。|项目资料被分享给过大范围时，搜索或 AI 可能让更多已获授权的人更容易找到它。|copilot|graph label site mail|spark
+#files|SharePoint|site|sharepoint|站点、列表、文档库与权限继承
+site|SharePoint|站点与团队内容|组织通过站点、页面、列表和文档库保存并发布内容。团队站点可连接 Microsoft 365 组，通信站点常用站点权限组。|站点、库或列表、文件夹和单项默认逐层继承。共享、独立权限和站点类型会改变最终访问范围。|社团在 Teams 标准频道上传的文件通常存入该团队父站点的默认文档库。|spmodern teamfiles splevel|mgroup spsite spgroup library list inheritance selected|sharepoint
+spsite|站点与站点集|Site · Site collection|现代站点常位于独立站点集中。团队站点侧重协作，通信站点面向更广的阅读人群。|先看是否连接 Microsoft 365 组，是否为频道站点，再决定从 Teams、组成员或站点本身查权限。|学校门户和班级协作空间都可以是 SharePoint 站点，成员管理方式却不同。|spmodern teamfiles|site hub spgroup library channel|globe
+hub|中心站点|Hub site|通过共享导航、品牌、搜索和内容汇总把多个站点关联。|关联本身通常不会自动合并授权。若启用中心访问者权限同步等功能，应核对各站点实际设置。|从学校首页进入教研组站点时，页面可能仍要求单独的访问权限。|sphub|spsite site spgroup|tree
+spgroup|站点权限组|Owners · Members · Visitors|典型站点使用所有者、成员、访问者组，常分别对应完全控制、编辑、读取。也可自定义权限级别。|站点所有者可以管理该站点权限。Microsoft 365 组所有者与站点管理员是不同概念，频道站点还有专门的成员规则。|校刊编辑进入成员组可维护内容，普通读者放在访问者组。|spmodern splevel|siteadmin mgroup inheritance splevel|users
+siteadmin|站点管理员|Site administrator|对指定站点集具有广泛的访问与管理能力。租户级 SharePoint 管理员负责更广的服务配置。|全局管理员或 SharePoint 管理员默认不会直接拥有所有站点和 OneDrive 内容的读取权，但可按职权分配站点访问。|需要审查某个站点时，明确区分谁能配置服务、谁当前能读内容。|spadmin spmodern|spgroup globaladmin onedrive|shield
+splevel|权限级别|Full Control · Edit · Read|完全控制包含管理权限。编辑通常能管理列表与内容。参与主要管理项目。读取通常可看和下载，下载还可能受策略限制。|Limited Access 允许到达已共享的具体对象，不能据此推断用户能阅读整站。站点还可自定义级别。|同学只拿到一个文件的权限，父目录上可能出现受限访问用于导航。|splevel|spgroup inheritance directshare|badge
+library|文档库|Document library|一个站点可以有多个文档库，每个库容纳文件夹、文件、版本和列。Graph 中可以作为 drive 访问。|默认继承站点权限。库和库内项目可以使用独立权限。频道文件还要确认存储在哪个站点。|把课程资源库设为学生只读，作业库维持提交权，需分别核对继承中断和组分配。|drive list splevel|site list drive folder inheritance|folder
+list|列表与列表项|List · List item|以列和行保存结构化数据。SharePoint 文档库也是特殊的列表，项目可能同时具有 listItem 与 driveItem 表示。|列表和单项各有权限上下文。允许读取列表结构不总是意味着可以编辑所有项目。|活动报名清单可以限制访问范围。把清单链接贴在页面上不会自动授予编辑权。|list driveitem splevel|site library driveitem selected|list
+folder|文件夹|Folder|在一个文档库或个人驱动器中组织文件，也可以作为共享的目标。|默认继承父级权限，单独共享文件夹或文件可能创建独立授权范围。子项如另有独立权限，需要继续核实。|给小组共享一个素材目录后，另一个打断继承的子文件可能依然不可读。|splevel driveitem|library driveitem inheritance directshare|folder
+inheritance|权限继承|Inheritance · Unique permissions|从站点到库、文件夹再到文件，默认使用上一级授权。打断后可维护一套独立权限。|中断时可能复制旧授权，之后父级变化不一定继续传播。恢复继承会改变独立授权，需要审查直接共享。|父站点新成员打不开老文件，先找最近的独立权限边界，再看那里的实际名单。|splevel permitem|library folder driveitem directshare spgroup|tree
+selected|精选权限|Sites.Selected|应用可被限制到特定站点、列表、列表项、文件夹或文件。较细粒度的权限名包含 SelectedOperations.Selected。|同时需要目标 API 的 Selected 同意、具体对象上的角色授权和含正确权限的令牌。委托场景还要看用户。细粒度分配可打断继承。|先同意 Sites.Selected 不会立即让应用读到任何站点。明确分配评审站点 read 后，其他站点不会因此开放。|selected|assignment apppermission scope site list driveitem|shield
+#drive|OneDrive 与共享|onedrive|onedrive|个人工作盘、共享链接和有效访问
+onedrive|OneDrive|个人工作文件|工作或学校版为用户提供自己的工作文件空间，基于 SharePoint。与个人 Microsoft 账号的消费版存储分开。|用户可以在组织允许的范围内共享。组织保留、离职处理和站点管理政策仍可适用。|Teams 私聊中新上传的文件通常位于发送人的 OneDrive。长期团队资料适合保存到团队站点。|drive chat onedel|site drive sharing directshare retention chat|onedrive
+drive|驱动器|Graph drive|Graph 使用 drive 表示用户工作盘或一个 SharePoint 文档库。一个站点可有多个驱动器。|用户、站点、组等入口可以关联相同的底层存储。定位资源时要核对 driveId 和项目 ID 所属上下文。|团队项目的文件可以在 OneDrive 客户端同步，但云端原件仍位于团队站点库。|drive driveitem|onedrive library driveitem folder|database
+driveitem|文件与项目|driveItem|Graph 用项目对象描述文件、文件夹或其他驱动器项目，可包含父级、版本、链接和共享信息。|非所有者查看权限接口通常只能看到适用于自己的共享授权。企业 OneDrive 和 SharePoint 缺少 inheritedFrom 字段不代表没有继承。|用网页查看文件详情里的管理访问权限，再结合父级、站点角色与组成员核对。|driveitem driveperm permitem|drive folder inheritance sharing directshare|file
+sharing|共享链接|Sharing links|链接可面向任何人、组织内人员、指定人员，或只供已有访问权限的人员使用。允许的类型受共享设置约束。|链接范围决定谁能用它，查看或编辑决定通过这条路径获得的能力。原有的更宽授权仍可能有效。|发送一条只读链接给站点成员，不会取消其已有的编辑权。|splink spexternal|anylink orglink peoplelink existinglink directshare|link
+anylink|任何人链接|Anyone|允许持有链接的人在链接有效期内按配置访问，可能无需登录，链接也可能被转发。|组织和站点必须允许这类链接。失效日期、可编辑性、下载限制等取决于设置及对象类型。|面向全网的活动海报可以在政策允许时使用。含个人信息的报名材料应优先考虑具名授权。|splink spexternal|sharing externalshare peoplelink|globe
+orglink|组织内人员链接|People in your organization|持链接的组织内部成员通过身份验证后可按链接设置访问。通常不适用于目录来宾。|不能把它理解成文件自动显示给全校所有人。链接的发现、兑换和实际身份需结合服务判断。|校内公告发给校外评委，评委可能需要专门的指定人员共享。|splink|sharing guest peoplelink|building
+peoplelink|指定人员链接|Specific people|仅允许指定的身份使用，可以要求登录或按支持的方式验证邮箱。|转发给未指定的人通常不会让对方自动获得这条链接的权利。原有站点或文件授权仍独立存在。|只向三位评委开放材料，优先核对实际收件身份和只读设置。|splink|sharing guest externalshare directshare|users
+existinglink|已有访问链接|Existing access|提供通往对象的位置，不额外授予访问权限。|接收者必须已经通过组、父级、直接共享等其他方式具备相应权限。|复制给原本就在项目组里的同学可帮助定位文件。转发给无权限的人仍可能要求申请访问。|splink|sharing inheritance directshare|link
+directshare|直接访问|Direct permissions|直接给指定用户或组分配资源权限。它可以与继承权限和共享链接同时存在。|撤销一条链接只影响这条访问路径。还需检查直接访问、组成员、继承和其他链接。|同学退出团队后还能打开某份材料，可能是文件曾经单独共享给了他。|splevel driveperm shared|sharing inheritance spgroup driveitem|key
+externalshare|外部共享策略|Organization · Site|组织规定允许的外部共享上限，站点可采用更严格设置。OneDrive 组织设置也不能宽于 SharePoint 上限。|还需检查外部身份、允许的域、链接类别与具体授权。禁用外部共享不能用来证明内部人员无权限。|学校允许与已有来宾协作，某个教学站点仍然可以只允许内部人员共享。|spexternal cross|site onedrive guest sharing|shield
+offboard|离开组织后的文件|OneDrive retention|用户删除后的工作盘可进入保留和交接流程，实际处理受组织配置及保留政策影响。|删除账户、移除许可证和撤销共享属于不同事件。不要以其中一项推断其余数据已删除。|毕业前把长期社团文件交接到团队文档库，并复核共享关系与保留要求。|onedel retention|onedrive lifecycle retention library|clock
+#teams|Teams 与教育|team|teams|团队、频道、会议、课堂与学校数据
+team|Microsoft Teams|团队与协作|团队通常依托一个 Microsoft 365 组。频道、聊天、会议和文件在服务层各有自己的成员与存储规则。|团队所有者管理团队设置和成员。专用频道与共享频道拥有更细的成员边界和独立站点。|判断一个同学能否看到作业材料，要先确定它在标准频道、专用频道、共享频道还是私聊。|teamfiles teamrole chat|mgroup channel privatechannel sharedchannel chat meeting site|teams
+channel|标准频道|Standard channel|面向团队成员协作，文件通常存入团队父站点的默认文档库，各标准频道对应不同文件夹。|成员关系主要随团队。文件也可能被单独分享，能打开文件不一定能阅读频道消息。|删除某位成员的单独文件链接后，他仍可能通过团队成员关系读取文件。|teamfiles|team mgroup site library|folder
+privatechannel|专用频道|Private channel|只供指定团队成员组成的子集使用，每个专用频道有独立的 SharePoint 站点。|由频道管理成员，团队所有者若不属于频道，不能只凭团队所有者身份推断可以阅读频道内容。|把评审讨论放进专用频道时，需要分别核对团队成员和评委频道成员名册。|privatech teamfiles|team site channel|lock
+sharedchannel|共享频道|Shared channel|可以让不属于整个宿主团队的人参与，并使用独立的 SharePoint 站点。跨组织参与通常采用 B2B 直接连接。|外部协作要满足双方策略。移出频道不必然撤销单独授予该人的文件访问。|合作学校老师只加入共享频道时，其普通已加入团队列表未必会列出宿主团队。|shared teamfiles join|team cross site directshare|link
+chat|聊天文件|Chat attachments|在个人或群组聊天中新上传的文件通常放在发送人的工作版 OneDrive，并向聊天参与者共享。|分享已有链接时，原件仍在原位置。聊天记录和文件访问是两套相关但独立的权限。|把已有团队文档链接发给校外老师，要再核对该文档的链接范围。|chat splink|team onedrive sharing driveitem|mail
+meeting|会议与录制|Meetings · Recordings|普通会议录制默认存入组织者的 OneDrive，频道会议录制通常存入对应 SharePoint 站点。通话、委派和异常情况另有规则。|会议策略影响谁可开始录制。后续查看、分享和下载录制文件还取决于存储位置和文件权限。|参加了会议也不保证事后一定可以下载录制。先找到录制文件的所有者和位置。|record|team onedrive site calendar|video
+sds|学校数据同步|School Data Sync|将学校信息系统中的学校、用户、班级和选课关系等数据同步到 Microsoft 365 教育服务。|许可列表包含服务不等于学校已启用或实际执行同步。应查看部署、数据源和最近同步状态。|课程调整后若班级名册变化滞后，先检查同步来源，再考虑是否手动维护。|sds|educlass eduuser mgroup hybrid|building
+educlass|班级与课程|educationClass|Graph 的教育班级与其 Microsoft 365 组使用相同的 ID。班级可与 Teams 教育体验关联。|教师在班级中一般是所有者，也应在成员集合中。学生通常是班级成员。课堂角色与租户角色分开。|同一人可能是某班学生，也是另一个学生社团的团队所有者。|edu eduuser|team mgroup sds eduuser homework|school
+eduuser|教师和学生|educationUser|教育用户和对应的目录用户使用相同 ID，并有面向教学场景的附加属性与角色。|教学角色不自动获得目录管理职责。访问教育数据仍需匹配教育 API 的权限与授权范围。|班级中的教师与 Azure 订阅管理员可能完全没有交集。|eduuser edu|user educlass orgchart|user
+homework|作业与提交|educationAssignment|作业属于一个班级，关联分发对象、发布状态、截止日期和学生提交记录。|看课程内容、提交自己的作业和批改他人作业有不同要求。应核对班级身份、作业状态和操作对应的权限。|班级共享资料可供全体阅读，不意味着每名学生可以查看其他人的提交。|assignment edu|educlass eduuser driveitem|file

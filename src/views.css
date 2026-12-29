@@ -1,0 +1,8 @@
+.guide-page,.org-page,.lab-page{display:grid;grid-template-columns:var(--nav) minmax(0,1fr)}
+.article-side .side-row{min-height:44px;margin-bottom:4px}.article-side .side-end .btn{margin-top:6px}.scroller{overflow:auto;overscroll-behavior:contain}
+.article{margin:0 auto;max-width:1070px;padding:32px clamp(26px,4vw,62px) 78px;overflow-wrap:anywhere}.article h1{font-size:clamp(1.65rem,2.3vw,2.05rem);line-height:1.32;letter-spacing:-.03em;margin:12px 0}
+.crumbline{display:flex;align-items:center;gap:9px;color:var(--blueink);font-size:.91rem;font-weight:600}
+.deck{font-size:1.02rem;max-width:820px;color:var(--mid);margin-bottom:25px}
+.article h2{font-size:1.22rem;margin:32px 0 14px}.article h3{font-size:1.05rem;display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.sheet,.questions details,.sources-drop{background:var(--paper);border:1px solid var(--bd);border-radius:15px;padding:23px 26px;margin:17px 0;box-shadow:0 2px 4px #16335a04;min-width:0}
+.diagram-head,.step-buttons,

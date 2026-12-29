@@ -1,0 +1,20 @@
+#power|Power Platform 与数据|power|powerbi|应用、流程、环境和分析数据
+power|Power Platform|低代码平台|在组织内用环境承载应用、流程、连接和可选的 Dataverse 数据库。管理、开发、使用与数据访问是不同层次。|查看租户管理角色、环境安全组、环境角色、应用共享和底层数据权限。每一层只回答其负责的问题。|老师分享了一个统计应用后，同学可能可以打开首页，却无法查询受限的数据表。|power dataverse powerapps|environment apps flows dataverse powerpolicy fabric|layers
+environment|环境|Environment|对应用、流程、连接、解决方案和数据库进行隔离与管理。可按用途划分开发、测试和生产环境。|Environment Maker 可创建某些资源。环境中若有 Dataverse，读取或管理记录还需适用的安全角色与数据授权。|测试人员可以在测试环境建应用，未必有生产环境中的任何角色。|power dataverse|power apps flows dataverse|box
+apps|Power Apps|画布与模型驱动应用|画布应用可以通过连接器访问 SharePoint、Dataverse 等数据源。模型驱动应用依赖 Dataverse 数据与角色。|可运行、可共同编辑以及可读写底层数据是不同授权。不同连接器的身份和共享机制也可能不同。|分享报名页面给全校前，检查学生能否只读自己的记录。|powerapps dataverse|power dataverse site flows|window
+flows|Power Automate|云端流|自动化流程由触发器、动作与连接组成。共享可以面向所有者或受支持的仅运行用户。|运行用的连接可能由调用者提供，也可能使用已配置的连接。判断数据访问要看动作最终使用的身份。|某人可以触发审批流程，却不一定能编辑流程或直接访问流程用到的整个库。|flows|power apps powerpolicy sp|sync
+dataverse|Dataverse|表、行与安全角色|使用业务部门、团队、记录所有权、安全角色和共享等机制控制结构化业务数据。|表特权包括创建、读取、写入、删除和分配等，访问深度及记录所属单位影响范围。还可能有列级安全。|社团负责人能看本社团记录，校方审核员可以按更大范围核对，二者共用同一个应用。|dataverse envrole|environment apps power|database
+powerpolicy|连接器策略|Data policies|定义哪些连接器可以一起使用，帮助约束业务数据与其他服务之间的流转。|策略在租户或环境层面生效。通过连接器策略检查后，服务端仍需验证连接使用的身份和数据权限。|申请人在流程中能用两个服务，策略仍可能阻止它们在同一流程里传输数据。|dpolicy|flows environment dlp|shield
+fabric|Microsoft Fabric|分析工作区|工作区包含报表、语义模型、湖仓等分析项。可通过工作区角色、项共享和其他受支持方式提供访问。|Admin、Member、Contributor、Viewer 的管理与写入能力不同。还要区分工作区、具体数据项和底层数据授权。|管理报表工作区的同学与仅打开公开给他的报表的同学，能够进行的操作不同。|fabric|power powerbi rls label|database
+powerbi|Power BI|报表与语义模型|报表通过语义模型展示数据，查看报表、基于模型创建内容和维护工作区可以分别授权。|检查报告分享、Build 权限、模型安全规则和工作区角色。查看者和具有编辑权的用户适用的边界不同。|同一份出勤统计报表可让不同班级的老师看到不同记录，前提是正确配置并测试行级安全。|fabric rls|fabric rls dataverse|powerbi
+rls|行级安全性|Row-level security|模型按角色和过滤表达式限制不同用户能够看到的记录。|在 Power BI 工作区角色中 RLS 约束 Viewer。Admin、Member、Contributor 拥有模型编辑能力，不按 Viewer 的方式受限。|用实际查看者身份验证每个班级的可见范围，不能只用管理员预览推断结果。|rls|powerbi fabric|filter
+#secure|安全与合规|purview|shield|终端、威胁防护和内容保护
+intune|Microsoft Intune|设备与应用管理|管理受管设备、配置、应用分发、合规性和应用保护。与 Entra 设备记录联动。|管理角色定义操作，成员组指定管理员，范围组限定用户和设备，范围标记影响管理对象可见性。|负责学生平板的管理员只管理相应范围，未必能维护教师笔记本。|intune|device compliance ca directoryrole|monitor
+compliance|设备合规性|Device compliance|按平台和组织配置评估设备是否符合版本、加密等要求，可为条件访问提供信号。|Intune 报告合规状态。是否要求合规设备由适用的条件访问策略决定。用户自身仍需资源授权。|未注册的个人平板有时能登录学校门户，却在打开受限制的应用时被要求使用合规设备。|compliance ca|device intune ca|check
+defender|Microsoft Defender XDR|威胁检测与响应|汇集来自终结点、身份、邮件和云应用等来源的安全信号，关联告警与事件。|采用统一 RBAC 时，可把角色分配给用户或组，并按数据源范围控制调查与处置。支持范围取决于已启用的工作负载。|能查看安全事件的分析人员未必拥有隔离设备或修改邮件策略的能力。|defender|intune risk sentinel mail|shield
+sentinel|Microsoft Sentinel|安全分析|连接多个日志来源，配合查询、分析规则与事件调查管理安全工作。|按工作区和资源范围检查读取、响应、配置及自动化权限。可执行处置与只读调查是不同职责。|调查身份告警时，把登录事件与资源活动时间对应，可帮助确定影响范围。|sentinel|monitor defender signin|activity
+purview|Microsoft Purview|数据保护与合规|面向数据分类、信息保护、数据丢失防护、保留和电子数据展示等场景。|角色组和解决方案范围控制谁可以管理策略或调查数据。已授予的文件访问还可能被标签加密等限制。|一个共享文件允许在线查看，同时受到下载、复制或发送策略约束。|purview dlp label|label dlp retention ediscovery site|shield
+label|敏感度标签|Sensitivity labels|对内容分类，可按配置附加加密、标记或站点和组保护设置。标签的作用取决于它的目标和保护配置。|授予文件链接并不一定授予解密资格。站点或团队标签也不必然为其每个文件自动加密。|校内保密文件即使有可访问链接，外部评委仍可能因加密授权不足而无法打开。|label|purview externalshare driveitem|ticket
+dlp|数据丢失防护|Data Loss Prevention|按位置、信息类型、标签及操作等条件识别敏感内容流转。策略可提示、审计或限制操作。|拥有读取权不代表允许通过任何渠道外发。最终取决于命中的规则、生效模式、例外与覆盖的工作负载。|教师能读含学生信息的表格，但向组织外发送副本时可能收到策略提示。|dlp|purview label powerpolicy mail|shield
+retention|保留与删除|Retention|面向合规需要决定内容应保存多久、到期后如何处理，可使用策略或保留标签。|用户在工作区删除的内容可能仍会被合规机制保存。保留副本不会自动改变原先用户的日常访问权。|离校后处理个人盘内容，需要同时核对交接、删除流程和组织保留要求。|retention onedel|purview offboard lifecycle|clock
+ediscovery|电子数据展示|eDiscovery|在授权的合规调查中，按案件、数据源和范围进行查找、保留与审阅。|特定角色和案件成员资格限制可执行的操作，不能从一般服务管理员头衔推断调查范围。|合规人员按授权调查指定范围的资料，日常协作仍使用站点或文件授权。|ediscovery purview|purview retention audit|search
